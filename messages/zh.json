@@ -72,131 +72,131 @@
   },
   "Dashboard": {
     "activityFeed": {
-      "title": "Recent Activity",
-      "viewAll": "View all →",
-      "noActivity": "No activity yet",
-      "noActivityHint": "Activity from messages, deals, broadcasts, and automations will appear here.",
-      "showingOf": "Showing {visible} of {totalLoaded}{plus}",
-      "show": "Show",
-      "timeS": "{sec}s ago",
-      "timeM": "{min}m ago",
-      "timeH": "{hr}h ago",
-      "timeD": "{day}d ago",
+      "title": "最近动态",
+      "viewAll": "查看全部 →",
+      "noActivity": "暂无动态",
+      "noActivityHint": "消息、商机、群发和自动化操作产生的动态将在此显示。",
+      "showingOf": "显示 {visible} 条，共加载 {totalLoaded}{plus}",
+      "show": "显示",
+      "timeS": "{sec} 秒前",
+      "timeM": "{min} 分钟前",
+      "timeH": "{hr} 小时前",
+      "timeD": "{day} 天前",
       "items": {
-        "newMessage": "New message from {who}",
-        "newMessages": "{who} sent {count} messages",
-        "newContact": "New contact: {name}",
-        "dealInStage": "Deal \"{title}\" in {stage}",
-        "dealUpdated": "Deal \"{title}\" updated",
-        "broadcastSent": "Broadcast \"{name}\" sent to {count} contacts",
-        "broadcastStatus": "Broadcast \"{name}\" {status} ({count} recipients)",
+        "newMessage": "收到来自 {who} 的新消息",
+        "newMessages": "{who} 发送了 {count} 条消息",
+        "newContact": "新增客户：{name}",
+        "dealInStage": "商机「{title}」进入阶段：{stage}",
+        "dealUpdated": "商机「{title}」已更新",
+        "broadcastSent": "群发「{name}」已发送给 {count} 位客户",
+        "broadcastStatus": "群发「{name}」状态：{status}（{count} 位接收者）",
         "broadcastStatusNames": {
-          "draft": "draft",
-          "scheduled": "scheduled",
-          "sending": "sending",
-          "sent": "sent",
-          "failed": "failed"
+          "draft": "草稿",
+          "scheduled": "已安排",
+          "sending": "发送中",
+          "sent": "已发送",
+          "failed": "失败"
         },
-        "automationFailed": "Automation \"{name}\" failed for {who}",
-        "automationTriggered": "Automation \"{name}\" triggered for {who}",
-        "unknown": "Unknown",
-        "aContact": "a contact",
-        "automationFallback": "Automation"
+        "automationFailed": "自动化「{name}」为 {who} 执行失败",
+        "automationTriggered": "自动化「{name}」已为 {who} 触发",
+        "unknown": "未知",
+        "aContact": "一位客户",
+        "automationFallback": "自动化"
       }
     },
     "emptyState": {
-      "title": "Not enough data yet"
+      "title": "数据暂时不足"
     },
     "overview": {
-      "loadFailed": "Couldn't load the dashboard.",
-      "retry": "Try again",
+      "loadFailed": "仪表盘加载失败。",
+      "retry": "重试",
       "header": {
         "greeting": {
-          "morning": "Good morning, {name}",
-          "afternoon": "Good afternoon, {name}",
-          "evening": "Good evening, {name}"
+          "morning": "早上好，{name}",
+          "afternoon": "下午好，{name}",
+          "evening": "晚上好，{name}"
         },
         "greetingNoName": {
-          "morning": "Good morning",
-          "afternoon": "Good afternoon",
-          "evening": "Good evening"
+          "morning": "早上好",
+          "afternoon": "下午好",
+          "evening": "晚上好"
         },
-        "contextWaiting": "{count, plural, =1 {1 customer is waiting for a reply,} other {# customers are waiting for a reply,}} the oldest for {wait}.",
-        "contextClear": "Nobody is waiting for a reply right now.",
-        "contextSetup": "Finish setup to start receiving WhatsApp messages here.",
-        "rangeLabel": "Date range",
+        "contextWaiting": "{count, plural, =1 {有 1 位客户正在等待回复，} other {有 # 位客户正在等待回复，}}最长等待时间为 {wait}。",
+        "contextClear": "目前没有客户等待回复。",
+        "contextSetup": "完成设置后，即可在此接收 WhatsApp 消息。",
+        "rangeLabel": "日期范围",
         "range": {
-          "1": "Today",
-          "7": "7 days",
-          "30": "30 days",
-          "90": "90 days"
+          "1": "今天",
+          "7": "最近 7 天",
+          "30": "最近 30 天",
+          "90": "最近 90 天"
         },
-        "new": "New",
-        "newContact": "New contact",
-        "newDeal": "New deal",
-        "newBroadcast": "New broadcast",
-        "newAutomation": "New automation"
+        "new": "新建",
+        "newContact": "新建客户",
+        "newDeal": "新建商机",
+        "newBroadcast": "新建群发",
+        "newAutomation": "新建自动化"
       },
       "health": {
-        "title": "WhatsApp number health",
+        "title": "WhatsApp 号码健康状态",
         "quality": {
-          "GREEN": "Quality: high",
-          "YELLOW": "Quality: medium",
-          "RED": "Quality: low",
-          "UNKNOWN": "Quality: not rated"
+          "GREEN": "质量：高",
+          "YELLOW": "质量：中",
+          "RED": "质量：低",
+          "UNKNOWN": "质量：尚未评级"
         },
-        "perDay": "{count}/day",
-        "unlimited": "No daily limit",
-        "disconnected": "WhatsApp not connected",
-        "unavailable": "Couldn't check your number"
+        "perDay": "每天 {count} 条",
+        "unlimited": "无每日限制",
+        "disconnected": "WhatsApp 尚未连接",
+        "unavailable": "无法检查您的号码"
       },
       "attention": {
-        "waiting": "Waiting for a reply",
-        "waitingMeta": "Oldest {wait} · {count} over target",
-        "waitingNone": "Everyone has a reply",
-        "unassigned": "Unassigned",
-        "onlineNow": "{count, plural, =0 {No teammates online} =1 {1 teammate online} other {# teammates online}}",
-        "closing": "Reply windows closing",
-        "closingMeta": "Free replies end within 2 hours",
-        "failed": "Failed messages",
-        "failedMeta": "Last 24 hours · see why"
+        "waiting": "等待回复",
+        "waitingMeta": "最长等待 {wait} · {count} 条已超过目标时间",
+        "waitingNone": "所有客户均已收到回复",
+        "unassigned": "未分配",
+        "onlineNow": "{count, plural, =0 {当前没有团队成员在线} =1 {当前有 1 位团队成员在线} other {当前有 # 位团队成员在线}}",
+        "closing": "回复窗口即将关闭",
+        "closingMeta": "免费回复窗口将在 2 小时内结束",
+        "failed": "发送失败的消息",
+        "failedMeta": "最近 24 小时 · 查看原因"
       },
       "failedDialog": {
-        "title": "Failed messages",
-        "description": "Messages WhatsApp didn't deliver in the last 24 hours.",
-        "empty": "No failed messages in the last 24 hours.",
-        "unknownContact": "Unknown contact",
-        "unknownReason": "WhatsApp didn't give a reason.",
-        "reasonWithCode": "{reason} (error {code})",
-        "showingLatest": "Showing the latest {shown} of {total}."
+        "title": "发送失败的消息",
+        "description": "WhatsApp 在过去 24 小时内未能送达的消息。",
+        "empty": "过去 24 小时没有发送失败的消息。",
+        "unknownContact": "未知客户",
+        "unknownReason": "WhatsApp 未提供失败原因。",
+        "reasonWithCode": "{reason}（错误代码 {code}）",
+        "showingLatest": "显示最新的 {shown} 条，共 {total} 条。"
       },
       "kpi": {
-        "newConversations": "New conversations",
-        "newConversationsInfo": "Conversations started in this period.",
-        "medianReply": "Median first reply",
-        "medianReplyInfo": "Typical time from a customer's first unanswered message to a reply from a teammate. AI and automation replies aren't counted.",
-        "resolved": "Resolved",
-        "resolvedInfo": "Conversations closed in this period.",
-        "dealsWon": "Deals won",
-        "dealsWonInfo": "Deals moved to won in this period, and their total value.",
-        "readRate": "Broadcast read rate",
-        "readRateInfo": "Read messages divided by delivered messages, for broadcasts sent in this period.",
-        "readOfDelivered": "{read} read of {delivered} delivered",
-        "noBroadcasts": "No broadcasts in this period",
+        "newConversations": "新增对话",
+        "newConversationsInfo": "此时间段内开始的对话数量。",
+        "medianReply": "首次回复中位时间",
+        "medianReplyInfo": "从客户首次发送未获回复的消息，到团队成员回复所用的典型时间。不计入 AI 和自动化回复。",
+        "resolved": "已解决",
+        "resolvedInfo": "此时间段内关闭的对话数量。",
+        "dealsWon": "赢单商机",
+        "dealsWonInfo": "此时间段内进入赢单状态的商机数量及其总金额。",
+        "readRate": "群发已读率",
+        "readRateInfo": "此时间段内发送的群发消息中，已读消息占已送达消息的比例。",
+        "readOfDelivered": "已读 {read} 条 / 已送达 {delivered} 条",
+        "noBroadcasts": "此时间段内没有群发记录",
         "none": "—",
         "vsPrevious": {
-          "1": "vs yesterday",
-          "7": "vs previous 7 days",
-          "30": "vs previous 30 days",
-          "90": "vs previous 90 days"
+          "1": "与昨天相比",
+          "7": "与前 7 天相比",
+          "30": "与前 30 天相比",
+          "90": "与前 90 天相比"
         },
-        "noComparison": "No change",
-        "new": "New",
-        "better": "Better than before",
-        "worse": "Worse than before",
-        "unchanged": "Unchanged",
-        "target": "Target {minutes} min",
-        "targetMax": "{minutes} min"
+        "noComparison": "无变化",
+        "new": "新增",
+        "better": "较之前改善",
+        "worse": "较之前下降",
+        "unchanged": "保持不变",
+        "target": "目标 {minutes} 分钟",
+        "targetMax": "{minutes} 分钟"
       },
       "volume": {
         "title": "Message volume",
