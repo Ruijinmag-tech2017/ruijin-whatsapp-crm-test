@@ -181,7 +181,7 @@ describe('GET /api/ai/config secret handling', () => {
 
   it('reports an unconfigured account without exposing key fields', async () => {
     h.readConfig = null
-    const res = await GET()
+    const res = (await GET()) as unknown as { status: number; body: Record<string, unknown> }
     expect(res.status).toBe(200)
     expect(res.body).toEqual({ configured: false })
   })
