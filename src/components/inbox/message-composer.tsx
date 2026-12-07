@@ -606,6 +606,16 @@ export function MessageComposer({
         </div>
       )}
 
+      {translationPreview !== null && (
+        <div className="mb-3 rounded-lg border border-primary/20 bg-primary/5 p-3">
+          <p className="mb-1 text-xs font-medium text-muted-foreground">{t("translationPreview")}</p>
+          <p className="whitespace-pre-wrap break-words text-sm text-foreground">{translationPreview}</p>
+          <div className="mt-2 flex justify-end gap-2">
+            <Button variant="ghost" size="sm" onClick={() => setTranslationPreview(null)}>{t("cancel")}</Button>
+            <Button size="sm" onClick={() => { setText(translationPreview); setTranslationPreview(null); requestAnimationFrame(() => { adjustHeight(); textareaRef.current?.focus(); }); }}>{t("useTranslation")}</Button>
+          </div>
+        </div>
+      )}
       {/* Hidden file inputs driven by the attach menu. */}
       <input
         ref={imageInputRef}
@@ -740,6 +750,14 @@ export function MessageComposer({
               <DropdownMenuItem onClick={() => setQuickReplyOpen(true)}>
                 <Zap className="mr-2 h-4 w-4" />
                 {t("quickReplies")}
+              </DropdownMenuItem>              <DropdownMenuItem disabled={!text.trim() || translating} onClick={() => void handleTranslate("English")}>
+                {t("translateToEnglish")}
+              </DropdownMenuItem>
+              <DropdownMenuItem disabled={!text.trim() || translating} onClick={() => void handleTranslate("Korean")}>
+                {t("translateToKorean")}
+              </DropdownMenuItem>
+              <DropdownMenuItem disabled={!text.trim() || translating} onClick={() => void handleTranslate("Chinese")}>
+                {t("translateToChinese")}
               </DropdownMenuItem>
             </DropdownMenuContent>
           </DropdownMenu>
