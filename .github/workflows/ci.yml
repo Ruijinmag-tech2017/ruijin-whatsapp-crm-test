@@ -1,6 +1,7 @@
 name: CI
 
 on:
+  # Manual test runs are enabled on this test branch.
   workflow_dispatch:
   pull_request:
     branches: [main]
