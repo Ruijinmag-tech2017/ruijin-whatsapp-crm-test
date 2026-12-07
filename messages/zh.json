@@ -1373,12 +1373,12 @@
       "createTitle": "创建新流程",
       "createDesc": "从模板开始，或从空白流程创建。",
       "startTemplate": "从模板开始",
-      "nodeCount": "{count} 个节点",
+      "nodeCount": "{count, plural, =1 {1 个节点} other {# 个节点}}",
       "startBlank": "或从空白流程开始",
       "placeholderName": "例如：欢迎菜单",
       "cancel": "取消",
       "createBlank": "创建空白流程",
-      "runCount": "执行 {count} 次",
+      "runCount": "{count, plural, =1 {执行 1 次} other {执行 # 次}}",
       "edit": "编辑",
       "delete": "删除",
       "triggerKeywordNone": "关键词触发（尚未设置）",
@@ -1554,7 +1554,7 @@
     },
     "validation": {
       "noIssues": "没有问题，可以启用。",
-      "summary": "{errorCount} 个错误，{warningCount} 个警告",
+      "summary": "{errorCount, plural, =1 {1 个错误} other {# 个错误}}，{warningCount, plural, =1 {1 个警告} other {# 个警告}}",
       "jumpToNode": "跳转到节点 {key}"
     },
     "editorState": {
@@ -1574,8 +1574,8 @@
       "deleteFailed": "删除失败"
     },
     "summary": {
-      "options": "{count} 个选项",
-      "optionsAcrossSections": "{sectionCount} 个分区，共 {rowCount} 个选项",
+      "options": "{count, plural, =1 {1 个选项} other {# 个选项}}",
+      "optionsAcrossSections": "{sectionCount, plural, =1 {1 个分区} other {# 个分区}}，共 {rowCount, plural, =1 {1 个选项} other {# 个选项}}",
       "noFile": "{label}（尚未上传文件）",
       "media": "媒体",
       "image": "图片",
