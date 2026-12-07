@@ -2887,76 +2887,76 @@
       }
     },
     "automations": {
-      "copyName": "{name} (Copy)",
-      "copyFailed": "copy failed",
-      "invalidActiveConfig": "Cannot keep automation active with invalid configuration",
-      "invalidActivateConfig": "Cannot activate automation with invalid configuration",
-      "nameTriggerRequired": "name and trigger_type are required"
+      "copyName": "{name}（副本）",
+      "copyFailed": "复制失败",
+      "invalidActiveConfig": "配置无效时无法保持自动化处于启用状态",
+      "invalidActivateConfig": "配置无效，无法启用自动化",
+      "nameTriggerRequired": "必须提供 name 和 trigger_type"
     },
     "contacts": {
-      "tagIdRequired": "tag_id required"
+      "tagIdRequired": "必须提供 tag_id"
     },
     "flows": {
-      "statusInvalid": "status must be one of 'draft' | 'active' | 'archived'",
-      "cannotActivate": "Cannot activate flow — fix the issues below first.",
-      "cannotSaveActive": "This flow is live, so it can't be saved with these issues. Fix them or pause the flow first.",
-      "timeoutHoursInvalid": "on_timeout_hours must be a number greater than 0 and at most {max}.",
-      "nameEmpty": "name cannot be empty",
-      "unknownTemplate": "Unknown template_slug \"{slug}\"",
-      "insertFailed": "flow insert failed",
-      "nameRequired": "name is required"
+      "statusInvalid": "status 必须是 'draft'、'active' 或 'archived' 之一",
+      "cannotActivate": "无法启用流程 — 请先修复下方的问题。",
+      "cannotSaveActive": "此流程当前正在运行，存在这些问题时无法保存。请先修复问题或暂停流程。",
+      "timeoutHoursInvalid": "on_timeout_hours 必须大于 0 且不超过 {max}。",
+      "nameEmpty": "name 不能为空",
+      "unknownTemplate": "未知模板 slug：\"{slug}\"",
+      "insertFailed": "插入流程失败",
+      "nameRequired": "必须提供 name"
     },
     "quickReplies": {
-      "kindInvalid": "kind must be \"text\" or \"interactive\"",
-      "contentTextRequired": "content_text is required for text quick replies",
-      "titleRequired": "title is required"
+      "kindInvalid": "kind 必须是 \"text\" 或 \"interactive\"",
+      "contentTextRequired": "文本快捷回复必须提供 content_text",
+      "titleRequired": "必须提供 title"
     },
     "broadcast": {
-      "alreadyRunning": "A delivery pass is already running for this broadcast. Wait for it to finish before resuming again.",
-      "recipientsRequired": "Provide either `recipients` (preferred) or `phone_numbers` — must be a non-empty array",
-      "templateNameRequired": "template_name is required",
-      "templateMalformed": "Template row is malformed locally — run \"Sync from Meta\" in Settings to repair it before broadcasting.",
-      "invalidPhoneFormat": "Invalid phone number format"
+      "alreadyRunning": "此群发任务已有一个发送流程正在运行。请等待其完成后再继续。",
+      "recipientsRequired": "请提供 recipients（推荐）或 phone_numbers，且必须是非空数组",
+      "templateNameRequired": "必须提供 template_name",
+      "templateMalformed": "本地模板记录格式异常 — 请先前往“设置”点击“从 Meta 同步”修复模板，然后再进行群发。",
+      "invalidPhoneFormat": "电话号码格式无效"
     },
     "whatsappConfig": {
-      "fetchFailed": "Failed to fetch configuration",
-      "noConfig": "No WhatsApp configuration saved yet. Fill in the form and click Save Configuration.",
-      "tokenCorrupted": "The stored access token cannot be decrypted with the current ENCRYPTION_KEY. This usually means the key changed, or it differs between environments (local vs Hostinger vs Vercel). Click \"Reset Configuration\" below, then re-save.",
-      "credentialsRequired": "access_token and phone_number_id are required",
-      "phoneIdDigits": "Phone Number ID must contain only digits — it is the numeric id shown under Meta → WhatsApp → API Setup, not the phone number itself.",
-      "wabaIdDigits": "WhatsApp Business Account ID must contain only digits — copy it from Meta → WhatsApp → API Setup.",
-      "pinDigits": "PIN must be exactly 6 digits.",
-      "validateFailed": "Failed to validate configuration",
-      "numberLinkedElsewhere": "This WhatsApp phone number is already linked to another account on this instance. Each phone number can only be connected to one wacrm user.",
-      "encryptFailed": "Failed to encrypt token. Check that ENCRYPTION_KEY is a valid 64-character hex string in your environment variables.",
-      "updateFailed": "Failed to update configuration",
-      "saveFailed": "Failed to save configuration",
-      "deleteFailed": "Failed to delete configuration",
-      "noConfigShort": "No WhatsApp configuration saved yet.",
-      "tokenUndecryptable": "Stored access token can't be decrypted — likely ENCRYPTION_KEY changed. Re-enter the token to repair.",
-      "phoneCheckFailed": "Phone metadata check failed: {message}",
-      "wabaNoApps": "WABA has no subscribed apps. Re-save the configuration to subscribe.",
-      "wabaCheckFailed": "WABA subscription check failed: {message}",
-      "noWabaId": "No WABA ID on file — webhooks can't be wired without it. Add it in the form and re-save."
+      "fetchFailed": "获取配置失败",
+      "noConfig": "尚未保存 WhatsApp 配置。请填写表单并点击“保存配置”。",
+      "tokenCorrupted": "当前 ENCRYPTION_KEY 无法解密已保存的 Access Token。这通常意味着密钥已更改，或不同环境（本地、Hostinger、Vercel）中的密钥不一致。请点击下方“重置配置”，然后重新保存。",
+      "credentialsRequired": "必须提供 access_token 和 phone_number_id",
+      "phoneIdDigits": "Phone Number ID 必须仅包含数字 — 请使用 Meta → WhatsApp → API Setup 中显示的数字 ID，而不是电话号码本身。",
+      "wabaIdDigits": "WhatsApp Business Account ID 必须仅包含数字 — 请从 Meta → WhatsApp → API Setup 复制。",
+      "pinDigits": "PIN 必须恰好为 6 位数字。",
+      "validateFailed": "验证配置失败",
+      "numberLinkedElsewhere": "此 WhatsApp 号码已关联到当前实例中的其他账户。每个电话号码只能连接到一个 wacrm 用户。",
+      "encryptFailed": "加密令牌失败。请检查环境变量中的 ENCRYPTION_KEY 是否为有效的 64 位十六进制字符串。",
+      "updateFailed": "更新配置失败",
+      "saveFailed": "保存配置失败",
+      "deleteFailed": "删除配置失败",
+      "noConfigShort": "尚未保存 WhatsApp 配置。",
+      "tokenUndecryptable": "已保存的 Access Token 无法解密 — 可能是 ENCRYPTION_KEY 已更改。请重新输入令牌以修复。",
+      "phoneCheckFailed": "检查电话号码元数据失败：{message}",
+      "wabaNoApps": "WABA 尚未订阅任何应用。请重新保存配置以完成订阅。",
+      "wabaCheckFailed": "检查 WABA 订阅状态失败：{message}",
+      "noWabaId": "未记录 WABA ID — 缺少该 ID 将无法配置 Webhook。请在表单中填写并重新保存。"
     },
     "media": {
-      "idRequired": "Media ID is required",
-      "fetchFailed": "Failed to fetch media"
+      "idRequired": "必须提供 Media ID",
+      "fetchFailed": "获取媒体文件失败"
     },
     "react": {
-      "idEmojiRequired": "message_id and emoji are required",
-      "messageNotFound": "Message not found",
-      "notSent": "Cannot react to a message that has not been sent to WhatsApp",
-      "contactNoPhone": "Contact has no phone number or WhatsApp user ID",
-      "unknownMetaError": "Unknown Meta API error",
-      "metaError": "Meta API error: {message}",
-      "dbDeleteFailed": "Reaction sent to Meta but DB delete failed",
-      "dbUpsertFailed": "Reaction sent to Meta but DB upsert failed"
+      "idEmojiRequired": "必须提供 message_id 和 emoji",
+      "messageNotFound": "未找到消息",
+      "notSent": "无法对尚未发送至 WhatsApp 的消息作出表情回应",
+      "contactNoPhone": "联系人没有电话号码或 WhatsApp 用户 ID",
+      "unknownMetaError": "未知的 Meta API 错误",
+      "metaError": "Meta API 错误：{message}",
+      "dbDeleteFailed": "已向 Meta 发送表情回应，但删除数据库记录失败",
+      "dbUpsertFailed": "已向 Meta 发送表情回应，但写入数据库失败"
     },
     "send": {
-      "idsRequired": "Either conversation_id or contact_id, plus message_type, are required",
-      "contactNotFound": "Contact not found",
-      "openConversationFailed": "Failed to open a conversation for this contact"
+      "idsRequired": "必须提供 conversation_id 或 contact_id，以及 message_type",
+      "contactNotFound": "未找到联系人",
+      "openConversationFailed": "无法为此联系人创建会话"
     },
     "templates": {
       "invalidId": "Invalid template id.",
