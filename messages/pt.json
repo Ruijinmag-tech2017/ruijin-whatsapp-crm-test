@@ -437,7 +437,13 @@
         "document": "documento",
         "audio": "áudio"
       },
-      "uploadFailed": "Falha ao enviar o arquivo."
+      "uploadFailed": "Falha ao enviar o arquivo.",
+      "translationPreview": "Prévia da tradução — o rascunho original não será alterado",
+      "useTranslation": "Usar tradução",
+      "translateToEnglish": "Traduzir rascunho para inglês",
+      "translateToKorean": "Traduzir rascunho para coreano",
+      "translateToChinese": "Traduzir rascunho para chinês",
+      "translationFailed": "Falha na tradução. Tente novamente."
     },
     "bubble": {
       "photo": "Foto",
