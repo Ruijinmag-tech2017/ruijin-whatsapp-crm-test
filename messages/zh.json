@@ -1607,25 +1607,25 @@
     }
   },
   "Settings": {
-    "pageTitle": "Settings",
-    "pageDesc": "Everything in one place — your account and your workspace. Pick a section to manage it.",
-    "sectionsNav": "Settings sections",
+    "pageTitle": "设置",
+    "pageDesc": "在此统一管理账户和工作区的各项设置。请选择一个栏目进行配置。",
+    "sectionsNav": "设置栏目",
     "overview": {
-      "notSetup": "Not set up yet",
-      "connected": "Connected",
-      "needsReconnecting": "Needs reconnecting",
-      "viewTeamMembers": "View team members",
-      "membersCount": "{count} {count, plural, =1 {member} other {members}}",
-      "pendingInvites": "{count} pending {count, plural, =1 {invite} other {invites}}",
-      "manageTemplates": "Manage message templates",
-      "templatesCount": "{count} {count, plural, =1 {template} other {templates}}",
-      "pendingReview": "{count} pending review",
-      "tagsAndFields": "Tags and custom fields",
-      "tagsCount": "{count} {count, plural, =1 {tag} other {tags}}",
-      "fieldsCount": "{count} custom {count, plural, =1 {field} other {fields}}",
-      "appearance": "{mode} mode · {theme} accent",
-      "yourAccount": "Your account",
-      "loading": "Loading…"
+      "notSetup": "尚未设置",
+      "connected": "已连接",
+      "needsReconnecting": "需要重新连接",
+      "viewTeamMembers": "查看团队成员",
+      "membersCount": "{count} {count, plural, =1 {位成员} other {位成员}}",
+      "pendingInvites": "{count} 个待处理邀请",
+      "manageTemplates": "管理消息模板",
+      "templatesCount": "{count} 个模板",
+      "pendingReview": "{count} 个待审核",
+      "tagsAndFields": "标签与自定义字段",
+      "tagsCount": "{count} 个标签",
+      "fieldsCount": "{count} 个自定义字段",
+      "appearance": "{mode}模式 · {theme}强调色",
+      "yourAccount": "您的账户",
+      "loading": "正在加载…"
     },
     "members": {
       "title": "团队成员",
@@ -1963,22 +1963,22 @@
       "wabaNotSubscribed": "WhatsApp Business Account 尚未订阅此应用，因此 Meta 不会推送入站 Webhook。请重新输入 Access Token 并再次保存，以完成订阅。"
     },
     "sections": {
-      "overview": "Overview",
-      "profile": "Your profile",
-      "security": "Login & security",
-      "appearance": "Appearance",
+      "overview": "概览",
+      "profile": "个人资料",
+      "security": "登录与安全",
+      "appearance": "外观",
       "whatsapp": "WhatsApp",
-      "templates": "Templates",
-      "quick-replies": "Quick replies",
-      "fields": "Fields & tags",
-      "deals": "Deals & currency",
-      "inbox": "Inbox",
-      "members": "Team members",
-      "api": "API keys"
+      "templates": "消息模板",
+      "quick-replies": "快捷回复",
+      "fields": "字段与标签",
+      "deals": "商机与货币",
+      "inbox": "收件箱",
+      "members": "团队成员",
+      "api": "API 密钥"
     },
     "groups": {
-      "account": "Account",
-      "workspace": "Workspace"
+      "account": "账户",
+      "workspace": "工作区"
     },
     "profile": {
       "title": "个人资料",
@@ -2045,29 +2045,29 @@
       "useTheme": "使用{name}主题",
       "themeId": "主题 ID：{id}",
       "modes": {
-        "light": "light",
-        "dark": "dark"
+        "light": "浅色",
+        "dark": "深色"
       },
       "themes": {
         "violet": {
-          "name": "Violet",
-          "tagline": "The default — confident, slightly playful."
+          "name": "紫罗兰",
+          "tagline": "默认主题 — 自信鲜明，略带活泼感。"
         },
         "emerald": {
-          "name": "Emerald",
-          "tagline": "Growth-coded, nods at messaging without copying WhatsApp green."
+          "name": "祖母绿",
+          "tagline": "象征成长，并以含蓄方式呼应消息沟通，不直接照搬 WhatsApp 绿色。"
         },
         "cobalt": {
-          "name": "Cobalt",
-          "tagline": "Clean B2B-SaaS blue — calm and product-y."
+          "name": "钴蓝",
+          "tagline": "简洁专业的 B2B SaaS 蓝色风格，沉稳且富有产品感。"
         },
         "amber": {
-          "name": "Amber",
-          "tagline": "Warm and friendly — feels good for SMB teams."
+          "name": "琥珀",
+          "tagline": "温暖友好，适合中小企业团队使用。"
         },
         "rose": {
-          "name": "Rose",
-          "tagline": "Bold and modern — D2C, creator-economy, lifestyle."
+          "name": "玫瑰",
+          "tagline": "大胆而现代 — 适合 D2C、创作者经济及生活方式品牌。"
         }
       },
       "light": "浅色",
