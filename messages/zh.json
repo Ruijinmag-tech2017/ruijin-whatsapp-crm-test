@@ -457,7 +457,12 @@
       "downloadFailed": "附件下载失败",
       "viewImage": "查看图片",
       "expandVideo": "展开视频",
-      "imageAlt": "分享的图片"
+      "imageAlt": "分享的图片",
+      "translateToChinese": "翻译成中文",
+      "translating": "正在翻译…",
+      "chineseTranslation": "中文译文",
+      "hideTranslation": "收起译文",
+      "translationFailed": "翻译失败，请重试。"
     },
     "mediaViewer": {
       "counter": "第 {index} 张，共 {total} 张",
