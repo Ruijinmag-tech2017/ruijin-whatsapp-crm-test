@@ -132,6 +132,10 @@ export function AiConfig() {
   // typed a custom model.
   const handleProviderChange = (next: AiProvider) => {
     setProvider(next);
+    // Ruijin's default OpenAI-compatible provider is DeepSeek; users can still replace the URL/model for another provider.
+    if (next === 'openai_compatible' && !baseUrl.trim()) {
+      setBaseUrl('https://api.deepseek.com');
+    }
     const isDefaultModel =
       model === AI_PROVIDER_DEFAULT_MODEL.openai ||
       model === AI_PROVIDER_DEFAULT_MODEL.anthropic ||
