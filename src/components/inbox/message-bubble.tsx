@@ -39,6 +39,7 @@ import {
   type TemplateMessageHeader,
 } from "@/lib/whatsapp/template-message-view";
 import { useTranslations } from "next-intl";
+import { useState } from "react";
 
 interface MessageBubbleProps {
   message: Message;
@@ -385,6 +386,36 @@ export function MessageBubble({
   const isAgent = message.sender_type === "agent" || message.sender_type === "bot";
   const time = format(new Date(message.created_at), "HH:mm");
   const failure = isAgent ? failureReason(message) : null;
+  const [translatedText, setTranslatedText] = useState<string | null>(null);
+  const [translationBusy, setTranslationBusy] = useState(false);
+  const [translationError, setTranslationError] = useState(false);
+
+  const translateCustomerMessage = async () => {
+    if (translationBusy || !message.content_text) return;
+    setTranslationBusy(true);
+    setTranslationError(false);
+    try {
+      const response = await fetch("/api/ai/translate", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          text: message.content_text,
+          source_locale: "auto",
+          target_locale: "Chinese",
+        }),
+      });
+      const data = await response.json().catch(() => ({}));
+      if (!response.ok || typeof data.translated_text !== "string") {
+        setTranslationError(true);
+        return;
+      }
+      setTranslatedText(data.translated_text);
+    } catch {
+      setTranslationError(true);
+    } finally {
+      setTranslationBusy(false);
+    }
+  };
 
   // Row alignment + width cap are owned by <MessageActions> so its hover
   // group matches the bubble's content area, not the full row.
@@ -451,6 +482,27 @@ export function MessageBubble({
           {isAgent && <StatusIcon status={message.status} title={failure} />}
         </div>
       </div>
+      {message.sender_type === "customer" && message.content_type === "text" && (
+        <div className="mt-1 max-w-[85%] px-1">
+          {!translatedText ? (
+            <button
+              type="button"
+              onClick={() => void translateCustomerMessage()}
+              disabled={translationBusy}
+              className="text-[10px] text-muted-foreground underline-offset-2 hover:text-primary hover:underline disabled:opacity-60"
+            >
+              {translationBusy ? t("translating") : t("translateToChinese")}
+            </button>
+          ) : (
+            <div className="rounded-lg border border-border bg-card/80 p-2 text-xs text-foreground">
+              <p className="mb-1 text-[10px] font-medium text-muted-foreground">{t("chineseTranslation")}</p>
+              <p className="whitespace-pre-wrap break-words">{translatedText}</p>
+              <button type="button" onClick={() => setTranslatedText(null)} className="mt-1 text-[10px] text-muted-foreground hover:text-primary">{t("hideTranslation")}</button>
+            </div>
+          )}
+          {translationError && <p className="mt-1 text-[10px] text-destructive">{t("translationFailed")}</p>}
+        </div>
+      )}
       {failure && (
         <p
           className="mt-0.5 px-1 text-[10px] leading-tight text-muted-foreground"
