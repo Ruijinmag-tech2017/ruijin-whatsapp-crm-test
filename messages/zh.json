@@ -2788,57 +2788,57 @@
   },
   "Api": {
     "common": {
-      "notFound": "Not found",
-      "invalidJson": "Invalid JSON",
-      "unauthorized": "Unauthorized",
-      "internalServerError": "Internal server error",
-      "profileNotLinked": "Your profile is not linked to an account.",
-      "conversationNotFound": "Conversation not found",
-      "failedToLoadConversation": "Failed to load conversation",
-      "whatsappNotConfigured": "WhatsApp not configured",
-      "whatsappNotConfiguredDot": "WhatsApp not configured.",
-      "whatsappNotConfiguredSetup": "WhatsApp not configured. Please set up your WhatsApp integration first.",
-      "whatsappNotConfiguredConnect": "WhatsApp not configured. Connect your WhatsApp Business account in Settings first.",
-      "wabaIdMissing": "WABA (WhatsApp Business Account) ID missing. Re-connect your account in Settings.",
-      "unknownError": "Unknown error",
-      "invalidRequestBody": "Invalid request body",
-      "titleEmpty": "title cannot be empty",
-      "insertFailed": "insert failed"
+      "notFound": "未找到",
+      "invalidJson": "JSON 格式无效",
+      "unauthorized": "未授权",
+      "internalServerError": "服务器内部错误",
+      "profileNotLinked": "您的个人资料尚未关联到账户。",
+      "conversationNotFound": "未找到会话",
+      "failedToLoadConversation": "加载会话失败",
+      "whatsappNotConfigured": "尚未配置 WhatsApp",
+      "whatsappNotConfiguredDot": "尚未配置 WhatsApp。",
+      "whatsappNotConfiguredSetup": "尚未配置 WhatsApp。请先完成 WhatsApp 集成设置。",
+      "whatsappNotConfiguredConnect": "尚未配置 WhatsApp。请先在“设置”中连接您的 WhatsApp Business 账户。",
+      "wabaIdMissing": "缺少 WABA（WhatsApp Business Account）ID。请在“设置”中重新连接账户。",
+      "unknownError": "未知错误",
+      "invalidRequestBody": "请求正文无效",
+      "titleEmpty": "标题不能为空",
+      "insertFailed": "插入失败"
     },
     "account": {
       "apiKeys": {
-        "revokeFailed": "Failed to revoke API key",
-        "notFoundOrRevoked": "API key not found or already revoked",
-        "loadFailed": "Failed to load API keys",
-        "nameRequired": "'name' is required",
-        "nameTooLong": "Name must be {max} characters or fewer",
-        "scopesInvalid": "'scopes' must be an array of known scope strings",
-        "createFailed": "Failed to create API key"
+        "revokeFailed": "撤销 API 密钥失败",
+        "notFoundOrRevoked": "未找到 API 密钥，或该密钥已被撤销",
+        "loadFailed": "加载 API 密钥失败",
+        "nameRequired": "必须提供 name",
+        "nameTooLong": "名称不能超过 {max} 个字符",
+        "scopesInvalid": "scopes 必须是由已知权限范围字符串组成的数组",
+        "createFailed": "创建 API 密钥失败"
       },
       "invitations": {
-        "revokeFailed": "Failed to revoke invitation",
-        "notFound": "Invitation not found",
-        "loadFailed": "Failed to load invitations",
-        "roleInvalid": "'role' must be one of admin, agent, viewer",
-        "labelTooLong": "Label must be {max} characters or fewer",
-        "createFailed": "Failed to create invitation"
+        "revokeFailed": "撤销邀请失败",
+        "notFound": "未找到邀请",
+        "loadFailed": "加载邀请失败",
+        "roleInvalid": "role 必须是 admin、agent 或 viewer 之一",
+        "labelTooLong": "备注不能超过 {max} 个字符",
+        "createFailed": "创建邀请失败"
       },
       "members": {
-        "loadFailed": "Failed to load members",
-        "updateFailed": "Failed to update member",
-        "roleInvalid": "'role' must be one of owner, admin, agent, viewer",
-        "useTransferOwnership": "Use POST /api/account/transfer-ownership to promote a member to owner"
+        "loadFailed": "加载团队成员失败",
+        "updateFailed": "更新团队成员失败",
+        "roleInvalid": "role 必须是 owner、admin、agent 或 viewer 之一",
+        "useTransferOwnership": "如需将成员提升为 owner，请使用 POST /api/account/transfer-ownership 接口"
       },
-      "nameMustBeString": "'name' must be a string",
-      "nameEmpty": "Account name cannot be empty",
-      "nameTooLong": "Account name must be {max} characters or fewer",
-      "updateFailed": "Failed to update account",
-      "transferFailed": "Failed to transfer ownership",
-      "newOwnerInvalid": "'newOwnerUserId' must be a valid UUID"
+      "nameMustBeString": "name 必须是字符串",
+      "nameEmpty": "账户名称不能为空",
+      "nameTooLong": "账户名称不能超过 {max} 个字符",
+      "updateFailed": "更新账户失败",
+      "transferFailed": "转移所有权失败",
+      "newOwnerInvalid": "newOwnerUserId 必须是有效的 UUID"
     },
     "invitations": {
-      "redeemFailed": "Failed to redeem invitation",
-      "missingToken": "Missing invitation token"
+      "redeemFailed": "接受邀请失败",
+      "missingToken": "缺少邀请令牌"
     },
     "ai": {
       "pausedRequired": "paused (boolean) is required",
