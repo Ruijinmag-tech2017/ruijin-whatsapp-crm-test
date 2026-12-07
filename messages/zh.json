@@ -1109,246 +1109,246 @@
   },
   "Automations": {
     "list": {
-      "title": "Automations",
-      "subtitle": "Build workflows that react to WhatsApp® events automatically.",
-      "create": "Create Automation",
-      "retry": "Retry",
-      "templatesTitle": "Quick-start templates",
-      "emptyTitle": "No automations yet",
-      "emptyDesc": "Pick a template above or create one from scratch.",
-      "runs": "{count} run",
-      "runsPlural": "{count} runs",
-      "lastRun": "last {time}",
-      "activate": "Activate",
-      "deactivate": "Deactivate",
-      "edit": "Edit",
-      "duplicate": "Duplicate",
-      "viewLogs": "View Logs",
-      "delete": "Delete",
-      "cancel": "Cancel",
-      "deleteTitle": "Delete automation",
-      "deleteDesc": "This permanently removes {name} and its execution history. This cannot be undone.",
-      "activeIndicator": "active",
-      "openMenu": "Open menu",
+      "title": "自动化",
+      "subtitle": "创建可自动响应 WhatsApp® 事件的工作流程。",
+      "create": "创建自动化",
+      "retry": "重试",
+      "templatesTitle": "快速开始模板",
+      "emptyTitle": "暂无自动化",
+      "emptyDesc": "选择上方模板，或从空白流程开始创建。",
+      "runs": "执行 {count} 次",
+      "runsPlural": "执行 {count} 次",
+      "lastRun": "最近执行：{time}",
+      "activate": "启用",
+      "deactivate": "停用",
+      "edit": "编辑",
+      "duplicate": "复制",
+      "viewLogs": "查看日志",
+      "delete": "删除",
+      "cancel": "取消",
+      "deleteTitle": "删除自动化",
+      "deleteDesc": "此操作将永久删除「{name}」及其执行历史，且无法撤销。",
+      "activeIndicator": "已启用",
+      "openMenu": "打开菜单",
       "toasts": {
-        "activated": "Automation activated",
-        "paused": "Automation paused",
-        "duplicated": "Automation duplicated",
-        "deleted": "Automation deleted",
-        "updateError": "Failed to update",
-        "duplicateError": "Failed to duplicate",
-        "deleteError": "Failed to delete"
+        "activated": "自动化已启用",
+        "paused": "自动化已暂停",
+        "duplicated": "自动化已复制",
+        "deleted": "自动化已删除",
+        "updateError": "更新失败",
+        "duplicateError": "复制失败",
+        "deleteError": "删除失败"
       },
-      "loadFailed": "Failed to load automations"
+      "loadFailed": "自动化加载失败"
     },
     "edit": {
-      "loading": "Loading...",
-      "loadError": "Failed to load ({status})",
-      "back": "Back to Automations"
+      "loading": "正在加载…",
+      "loadError": "加载失败（{status}）",
+      "back": "返回自动化列表"
     },
     "logs": {
-      "title": "Execution logs",
-      "loadError": "Failed to load logs",
-      "emptyTitle": "No executions yet",
-      "emptyDesc": "Trigger this automation to see runs here.",
-      "unknownContact": "Unknown contact",
-      "step": "{count} step",
-      "stepPlural": "{count} steps",
-      "noSteps": "No steps recorded.",
+      "title": "执行日志",
+      "loadError": "日志加载失败",
+      "emptyTitle": "暂无执行记录",
+      "emptyDesc": "触发此自动化后，执行记录将在此显示。",
+      "unknownContact": "未知客户",
+      "step": "{count} 个步骤",
+      "stepPlural": "{count} 个步骤",
+      "noSteps": "没有记录步骤。",
       "status": {
-        "success": "success",
-        "partial": "partial",
-        "failed": "failed"
+        "success": "成功",
+        "partial": "部分成功",
+        "failed": "失败"
       },
-      "back": "Back",
-      "backAria": "Back"
+      "back": "返回",
+      "backAria": "返回"
     },
     "relative": {
-      "never": "never",
-      "justNow": "just now",
-      "minutesAgo": "{n}m ago",
-      "hoursAgo": "{n}h ago",
-      "daysAgo": "{n}d ago"
+      "never": "从未执行",
+      "justNow": "刚刚",
+      "minutesAgo": "{n} 分钟前",
+      "hoursAgo": "{n} 小时前",
+      "daysAgo": "{n} 天前"
     },
     "builder": {
       "steps": {
-        "send_message": "Send Message",
-        "send_buttons": "Send Buttons",
-        "send_list": "Send List",
-        "send_template": "Send Template",
-        "add_tag": "Add Tag",
-        "remove_tag": "Remove Tag",
-        "assign_conversation": "Assign Conversation",
-        "update_contact_field": "Update Contact Field",
-        "create_deal": "Create Deal",
-        "wait": "Wait",
-        "condition": "Condition (If/Else)",
-        "send_webhook": "Send Webhook",
-        "close_conversation": "Close Conversation"
+        "send_message": "发送消息",
+        "send_buttons": "发送按钮消息",
+        "send_list": "发送列表消息",
+        "send_template": "发送模板消息",
+        "add_tag": "添加标签",
+        "remove_tag": "移除标签",
+        "assign_conversation": "分配对话",
+        "update_contact_field": "更新客户字段",
+        "create_deal": "创建商机",
+        "wait": "等待",
+        "condition": "条件判断（如果/否则）",
+        "send_webhook": "发送 Webhook",
+        "close_conversation": "关闭对话"
       },
       "triggers": {
         "new_message_received": {
-          "label": "New Message Received",
-          "hint": "Any incoming message"
+          "label": "收到新消息",
+          "hint": "任何收到的客户消息"
         },
         "first_inbound_message": {
-          "label": "First Message from Contact",
-          "hint": "First time this contact ever messages you (works for manually-added contacts too)"
+          "label": "客户首次发送消息",
+          "hint": "该客户首次向您发送消息（手动添加的客户同样适用）"
         },
         "keyword_match": {
-          "label": "Keyword Match",
-          "hint": "Message contains specific keyword(s)"
+          "label": "关键词匹配",
+          "hint": "消息中包含指定关键词"
         },
         "interactive_reply": {
-          "label": "Button / List Reply",
-          "hint": "Customer taps a button or list row whose id matches — chain menus across automations"
+          "label": "按钮/列表回复",
+          "hint": "客户点击 ID 匹配的按钮或列表项，可通过多个自动化流程串联菜单"
         },
         "new_contact_created": {
-          "label": "New Contact Created",
-          "hint": "When a contact is auto-created from an incoming message"
+          "label": "新建客户",
+          "hint": "收到客户消息并自动创建客户资料时触发"
         },
         "conversation_assigned": {
-          "label": "Conversation Assigned",
-          "hint": "When assigned to an agent"
+          "label": "对话已分配",
+          "hint": "对话分配给团队成员时触发"
         },
         "tag_added": {
-          "label": "Tag Added",
-          "hint": "When a tag is added to a contact"
+          "label": "已添加标签",
+          "hint": "为客户添加标签时触发"
         },
         "time_based": {
-          "label": "Time-Based",
-          "hint": "On a recurring schedule"
+          "label": "定时触发",
+          "hint": "按重复计划定时执行"
         }
       },
-      "trigger": "Trigger",
-      "triggerType": "Trigger type",
-      "keywords": "Keywords",
-      "keywordsHint": "Comma-separated list (e.g. hello, help, buy)",
-      "replyIds": "Reply IDs",
+      "trigger": "触发器",
+      "triggerType": "触发类型",
+      "keywords": "关键词",
+      "keywordsHint": "用逗号分隔，例如：你好、帮助、购买",
+      "replyIds": "回复 ID",
       "replyIdsHint": "yes, no, more_info",
-      "replyIdsHelp": "Comma-separated button/list-row ids to match, exact. Use the same ids you set on a Send Buttons / Send List step.",
-      "schedule": "Schedule",
-      "scheduleHint": "Cron expression (e.g. 0 9 * * 1-5)",
-      "schedulePlaceholder": "Cron expression or HH:mm",
-      "active": "Active",
-      "activeAria": "Active",
-      "save": "Save",
-      "saveDraft": "Save Draft",
-      "untitled": "Untitled automation",
-      "backToAutomations": "Back to automations",
+      "replyIdsHelp": "填写要匹配的按钮/列表项 ID，多个 ID 用逗号分隔，必须完全一致。请使用「发送按钮」或「发送列表」步骤中设置的相同 ID。",
+      "schedule": "计划",
+      "scheduleHint": "Cron 表达式，例如 0 9 * * 1-5",
+      "schedulePlaceholder": "Cron 表达式或 HH:mm",
+      "active": "已启用",
+      "activeAria": "已启用",
+      "save": "保存",
+      "saveDraft": "保存草稿",
+      "untitled": "未命名自动化",
+      "backToAutomations": "返回自动化列表",
       "toasts": {
-        "saved": "Automation saved",
-        "created": "Automation created",
-        "saveFailed": "Save failed",
-        "issueAt": "at {path}"
+        "saved": "自动化已保存",
+        "created": "自动化已创建",
+        "saveFailed": "保存失败",
+        "issueAt": "位置：{path}"
       },
       "tags": {
-        "select": "Select a tag…",
-        "placeholder": "Tag id",
-        "unknown": "{id} (unknown tag)"
+        "select": "选择标签…",
+        "placeholder": "标签 ID",
+        "unknown": "{id}（未知标签）"
       },
       "fields": {
-        "name": "Name",
-        "email": "Email",
-        "company": "Company",
-        "customFields": "Custom fields",
-        "unknown": "{id} (unknown field)"
+        "name": "姓名",
+        "email": "邮箱",
+        "company": "公司",
+        "customFields": "自定义字段",
+        "unknown": "{id}（未知字段）"
       },
       "agents": {
-        "select": "Select an agent…",
-        "placeholder": "Agent id",
-        "unknown": "{id} (unknown agent)"
+        "select": "选择团队成员…",
+        "placeholder": "团队成员 ID",
+        "unknown": "{id}（未知成员）"
       },
       "pipelines": {
-        "pipelineLabel": "Pipeline",
-        "pipelineIdLabel": "Pipeline id",
-        "stageLabel": "Stage",
-        "stageIdLabel": "Stage id",
-        "selectPipeline": "Select a pipeline…",
-        "selectStage": "Select a stage…",
-        "selectPipelineFirst": "Select a pipeline first…",
-        "unknownPipeline": "{id} (unknown pipeline)",
-        "unknownStage": "{id} (unknown stage)"
+        "pipelineLabel": "销售管道",
+        "pipelineIdLabel": "销售管道 ID",
+        "stageLabel": "阶段",
+        "stageIdLabel": "阶段 ID",
+        "selectPipeline": "选择销售管道…",
+        "selectStage": "选择阶段…",
+        "selectPipelineFirst": "请先选择销售管道…",
+        "unknownPipeline": "{id}（未知销售管道）",
+        "unknownStage": "{id}（未知阶段）"
       },
       "templates": {
-        "templateLabel": "Template",
-        "templateNameLabel": "Template name",
-        "languageLabel": "Language",
-        "select": "Select a template…",
-        "unknown": "{name} ({lang}) — not in approved list",
-        "unknownLang": "unknown"
+        "templateLabel": "模板",
+        "templateNameLabel": "模板名称",
+        "languageLabel": "语言",
+        "select": "选择模板…",
+        "unknown": "{name}（{lang}）— 不在已批准列表中",
+        "unknownLang": "未知"
       },
       "branches": {
-        "yes": "Yes",
-        "no": "No"
+        "yes": "是",
+        "no": "否"
       },
-      "addStep": "Add step",
-      "moveUp": "Move up",
-      "moveDown": "Move down",
-      "kindCondition": "Condition",
-      "kindWait": "Wait",
-      "kindAction": "Action",
-      "delete": "Delete",
+      "addStep": "添加步骤",
+      "moveUp": "上移",
+      "moveDown": "下移",
+      "kindCondition": "条件",
+      "kindWait": "等待",
+      "kindAction": "操作",
+      "delete": "删除",
       "config": {
-        "messageText": "Message text",
-        "placeholderMessageText": "Hi! Thanks for reaching out…",
-        "tagLabel": "Tag",
-        "modeLabel": "Mode",
+        "messageText": "消息内容",
+        "placeholderMessageText": "您好！感谢您的联系…",
+        "tagLabel": "标签",
+        "modeLabel": "分配方式",
         "modes": {
-          "round_robin": "Round-robin",
-          "specific": "Specific agent"
+          "round_robin": "轮流分配",
+          "specific": "指定成员"
         },
-        "agentLabel": "Agent",
-        "fieldLabel": "Field",
-        "valueLabel": "Value",
-        "placeholderValue": "Text or {{ vars.x }} / {{ message.text }}",
-        "titleLabel": "Title",
-        "amountLabel": "Amount",
-        "unitLabel": "Unit",
+        "agentLabel": "团队成员",
+        "fieldLabel": "字段",
+        "valueLabel": "值",
+        "placeholderValue": "文本或 {{ vars.x }} / {{ message.text }}",
+        "titleLabel": "标题",
+        "amountLabel": "时长",
+        "unitLabel": "单位",
         "units": {
-          "minutes": "Minutes",
-          "hours": "Hours",
-          "days": "Days"
+          "minutes": "分钟",
+          "hours": "小时",
+          "days": "天"
         },
-        "subjectLabel": "Subject",
+        "subjectLabel": "判断对象",
         "subjects": {
-          "tag_presence": "Tag presence",
-          "contact_field": "Contact field",
-          "message_content": "Message content",
-          "time_of_day": "Time of day"
+          "tag_presence": "标签是否存在",
+          "contact_field": "客户字段",
+          "message_content": "消息内容",
+          "time_of_day": "一天中的时间"
         },
-        "operandLabel": "Operand",
+        "operandLabel": "判断值",
         "placeholderTime": "HH:mm-HH:mm",
-        "timezoneLabel": "Time zone",
-        "placeholderContact": "name / email / company",
-        "placeholderTag": "tag id",
+        "timezoneLabel": "时区",
+        "placeholderContact": "姓名 / 邮箱 / 公司",
+        "placeholderTag": "标签 ID",
         "urlLabel": "URL",
-        "headersLabel": "Headers",
+        "headersLabel": "请求头",
         "placeholderHeaders": "{\"Authorization\": \"Bearer ...\"}",
-        "bodyTemplateLabel": "Body template",
+        "bodyTemplateLabel": "请求正文模板",
         "placeholderBody": "{\"id\": \"{{ contact.id }}\"}",
-        "matchType": "Match type",
-        "matchContains": "Contains",
-        "matchWord": "Whole word",
-        "matchWordHint": "Matches the keyword only as a standalone word, so \"k\" no longer fires on \"thanks\". Best for short keywords in space-separated languages; use Contains for languages written without spaces.",
-        "matchExact": "Exact",
-        "waitForReply": "Wait for reply before continuing",
-        "waitForReplyHint": "Pauses here until the customer taps a button or replies (up to 24h). The steps after this one, including If/Else on message content, then use their reply.",
-        "closeConversationHint": "Sets the conversation status to \"closed\". No configuration needed."
+        "matchType": "匹配方式",
+        "matchContains": "包含",
+        "matchWord": "完整单词",
+        "matchWordHint": "仅当关键词作为独立单词出现时才匹配，因此关键词 \"k\" 不会再匹配 \"thanks\"。适合使用空格分隔单词的语言中的短关键词；对于不使用空格分词的语言，请选择「包含」。",
+        "matchExact": "完全匹配",
+        "waitForReply": "等待客户回复后再继续",
+        "waitForReplyHint": "流程将在此暂停，直到客户点击按钮或回复消息（最长等待 24 小时）。之后的步骤（包括根据消息内容进行的条件判断）将使用客户的回复。",
+        "closeConversationHint": "将对话状态设置为「已关闭」，无需配置。"
       },
       "preview": {
-        "noText": "no text yet",
-        "noBody": "no body yet",
-        "withWaitForReply": "{preview} · waits for reply",
-        "pickTemplate": "pick a template",
+        "noText": "尚无文本",
+        "noBody": "尚无正文",
+        "withWaitForReply": "{preview} · 等待客户回复",
+        "pickTemplate": "选择模板",
         "wait": "{amount} {unit}",
         "units": {
-          "minutes": "minutes",
-          "hours": "hours",
-          "days": "days"
+          "minutes": "分钟",
+          "hours": "小时",
+          "days": "天"
         },
-        "when": "when {subject}",
-        "noUrl": "no url"
+        "when": "当 {subject} 时",
+        "noUrl": "尚未填写 URL"
       }
     }
   },
