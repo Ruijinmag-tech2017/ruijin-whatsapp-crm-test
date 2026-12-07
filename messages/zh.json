@@ -437,7 +437,13 @@
         "document": "文档",
         "audio": "音频"
       },
-      "uploadFailed": "文件上传失败。"
+      "uploadFailed": "文件上传失败。",
+      "translationPreview": "翻译预览 — 原始草稿不会被覆盖",
+      "useTranslation": "采用译文",
+      "translateToEnglish": "翻译成英文",
+      "translateToKorean": "翻译成韩文",
+      "translateToChinese": "翻译成中文",
+      "translationFailed": "翻译失败，请重试。"
     },
     "bubble": {
       "photo": "照片",
