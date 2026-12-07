@@ -17,7 +17,7 @@
     "linkInvalid": "That link couldn’t be used to sign you in. If you were confirming your email, it may already be verified — just sign in below. For a password reset, request a new link and open it in the same browser you requested it from."
   },
   "Sidebar": {
-    "title": "客户",
+    "title": "WhatsApp 客户关系管理系统",
     "primaryNav": "主导航",
     "dashboard": "仪表盘",
     "inbox": "收件箱",
@@ -61,18 +61,18 @@
     "menuSignOut": "退出登录"
   },
   "ModeToggle": {
-    "switchMode": "切换到{mode}模式"
+    "switchMode": "切换到 {mode} 模式"
   },
   "AccountAccess": {
-    "unlinkedTitle": "This user is not linked to an account",
-    "unlinkedBody": "Nothing you change will be saved while this is unresolved — the database rejects every write from a user with no account or role. If you were invited to a team, ask the owner to re-send the invitation. On a self-hosted install, check that the account-bootstrap migration ran for this user.",
-    "errorTitle": "Could not load your permissions",
-    "errorBody": "Your account role did not load, so every action is treated as read-only and changes will not save. Check your connection and try again.",
+    "unlinkedTitle": "此用户尚未关联到账户",
+    "unlinkedBody": "在解决此问题之前，您的更改都不会保存。请联系团队所有者重新发送邀请。",
+    "errorTitle": "无法加载您的权限",
+    "errorBody": "账户角色未能加载，因此当前所有操作均为只读。请检查网络连接后重试。",
     "retry": "重试"
   },
   "Dashboard": {
     "activityFeed": {
-      "title": "客户",
+      "title": "Recent Activity",
       "viewAll": "View all →",
       "noActivity": "No activity yet",
       "noActivityHint": "Activity from messages, deals, broadcasts, and automations will appear here.",
@@ -99,17 +99,17 @@
         },
         "automationFailed": "Automation \"{name}\" failed for {who}",
         "automationTriggered": "Automation \"{name}\" triggered for {who}",
-        "unknown": "未知",
+        "unknown": "Unknown",
         "aContact": "a contact",
         "automationFallback": "Automation"
       }
     },
     "emptyState": {
-      "title": "客户"
+      "title": "Not enough data yet"
     },
     "overview": {
       "loadFailed": "Couldn't load the dashboard.",
-      "retry": "重试",
+      "retry": "Try again",
       "header": {
         "greeting": {
           "morning": "Good morning, {name}",
@@ -138,7 +138,7 @@
         "newAutomation": "New automation"
       },
       "health": {
-        "title": "客户",
+        "title": "WhatsApp number health",
         "quality": {
           "GREEN": "Quality: high",
           "YELLOW": "Quality: medium",
@@ -162,8 +162,8 @@
         "failedMeta": "Last 24 hours · see why"
       },
       "failedDialog": {
-        "title": "客户",
-        "description": "描述",
+        "title": "Failed messages",
+        "description": "Messages WhatsApp didn't deliver in the last 24 hours.",
         "empty": "No failed messages in the last 24 hours.",
         "unknownContact": "Unknown contact",
         "unknownReason": "WhatsApp didn't give a reason.",
@@ -199,8 +199,8 @@
         "targetMax": "{minutes} min"
       },
       "volume": {
-        "title": "客户",
-        "description": "描述",
+        "title": "Message volume",
+        "description": "Incoming and outgoing messages",
         "hoursDescription": "Average incoming messages by hour of day",
         "byDay": "By day",
         "byHour": "By hour",
@@ -219,8 +219,8 @@
         "emptyHint": "Messages show up here as customers write to you."
       },
       "queue": {
-        "title": "客户",
-        "description": "描述",
+        "title": "Reply queue",
+        "description": "Longest wait first",
         "openInbox": "Open inbox",
         "empty": "You're all caught up",
         "emptyHint": "No customer is waiting for a reply.",
@@ -228,15 +228,15 @@
         "noPreview": "No preview",
         "windowLeft": "{time} left to reply for free",
         "handedOff": "Handed over by AI",
-        "assigned": "已分配",
+        "assigned": "Assigned",
         "unassigned": "Unassigned"
       },
       "pipeline": {
-        "title": "客户",
-        "description": "描述",
+        "title": "Pipeline",
+        "description": "Open deals by stage",
         "link": "Pipelines",
         "choosePipeline": "Choose a pipeline",
-        "deals": "商机",
+        "deals": "{count, plural, =1 {1 deal} other {# deals}}",
         "open": "Open",
         "winRate": "Win rate",
         "avgToWin": "Average time to win",
@@ -247,8 +247,8 @@
         "emptyHint": "Create deals in Pipelines to see them here."
       },
       "team": {
-        "title": "客户",
-        "description": "描述",
+        "title": "Team",
+        "description": "Replies in this period",
         "link": "Members",
         "member": "Member",
         "open": "Open",
@@ -264,8 +264,8 @@
         }
       },
       "campaigns": {
-        "title": "客户",
-        "description": "描述",
+        "title": "Campaigns and automations",
+        "description": "In this period",
         "link": "Broadcasts",
         "sentAt": "{date} · {count, plural, =1 {1 recipient} other {# recipients}}",
         "delivered": "Delivered",
@@ -273,44 +273,44 @@
         "replied": "Replied",
         "failed": "Failed",
         "noBroadcast": "No broadcasts sent yet.",
-        "automations": "自动化",
+        "automations": "{count, plural, =1 {Automations · 1 run} other {Automations · # runs}}",
         "noRuns": "No runs",
         "succeeded": "{percent} succeeded",
-        "flows": "流程",
+        "flows": "Flows",
         "flowNamed": "Flow “{name}”",
         "flowFailed": "{count, plural, =1 {1 failed run} other {# failed runs}}",
         "flowsOk": "No failed runs",
         "aiReplies": "{count, plural, =1 {AI replies · 1} other {AI replies · #}}",
         "aiMedian": "Median {time}",
-        "templates": "模板消息",
+        "templates": "{count, plural, =1 {Templates · 1 approved} other {Templates · # approved}}",
         "templatesRejected": "{count, plural, =1 {1 rejected} other {# rejected}}",
         "templatesOk": "None rejected",
         "none": "—"
       },
       "setup": {
-        "title": "客户",
+        "title": "Get set up",
         "progress": "{done} of {total} done",
         "doneLabel": "(done)",
         "todoLabel": "(to do)",
         "steps": {
           "whatsapp": {
-            "title": "客户",
-            "description": "描述",
+            "title": "Connect your WhatsApp number",
+            "description": "Link the number your customers message.",
             "action": "Connect"
           },
           "contacts": {
-            "title": "客户",
-            "description": "描述",
+            "title": "Add your contacts",
+            "description": "Import a CSV, or contacts are added as people message you.",
             "action": "Add contacts"
           },
           "template": {
-            "title": "客户",
-            "description": "描述",
+            "title": "Get a message template approved",
+            "description": "You need one to message people who haven't written to you in the last 24 hours.",
             "action": "Create template"
           },
           "teammate": {
-            "title": "客户",
-            "description": "描述",
+            "title": "Invite a teammate",
+            "description": "Share the inbox and assign conversations.",
             "action": "Invite"
           }
         },
@@ -333,7 +333,7 @@
       "whatsappNotConnected": "尚未连接 WhatsApp®。请前往设置连接账户。"
     },
     "conversationList": {
-      "searchPlaceholder": "搜索客户或对话…",
+      "searchPlaceholder": "搜索对话…",
       "filterAll": "全部",
       "filterUnread": "未读",
       "filterWaiting": "待回复",
@@ -378,18 +378,18 @@
       "yesterday": "昨天",
       "customer": "客户",
       "unknown": "未知",
-      "sendFailed": "Failed to send: {reason}",
-      "sendTemplateFailed": "Failed to send template: {reason}",
-      "waitForSending": "Wait for the message to finish sending",
-      "reactionFailed": "Reaction failed: {reason}",
-      "assignmentUpdateFailed": "Failed to update assignment",
+      "sendFailed": "发送失败：{reason}",
+      "sendTemplateFailed": "模板发送失败：{reason}",
+      "waitForSending": "请等待消息发送完成",
+      "reactionFailed": "表情回应失败：{reason}",
+      "assignmentUpdateFailed": "更新分配状态失败",
       "assigneeNoLongerMember": "That teammate is no longer a member of this account",
-      "networkError": "network error",
-      "documentFallback": "Document",
+      "networkError": "网络错误",
+      "documentFallback": "文件",
       "you": "你"
     },
     "sessionTimer": {
-      "expired": "已过期",
+      "expired": "Expired",
       "xhRemaining": "{hours}h remaining",
       "xmRemaining": "{minutes}m remaining",
       "noCustomerMessages": "No customer messages"
@@ -433,18 +433,18 @@
       "fileTooLarge": "File is {size} MB — {kind} limit is {max} MB.",
       "mediaKind": {
         "image": "image",
-        "video": "视频",
-        "document": "文件",
+        "video": "video",
+        "document": "document",
         "audio": "audio"
       },
       "uploadFailed": "Upload failed."
     },
     "bubble": {
-      "photo": "照片",
-      "video": "视频",
+      "photo": "Photo",
+      "video": "Video",
       "audio": "Audio",
       "unavailable": "{label} unavailable",
-      "document": "文件",
+      "document": "Document",
       "locationShared": "Location shared",
       "template": "Template",
       "buttonReply": "Button reply",
@@ -470,7 +470,7 @@
       "downloadFailed": "Couldn't download the attachment",
       "failed": "This attachment is no longer available",
       "imageAlt": "Shared image",
-      "you": "你"
+      "you": "You"
     },
     "actions": {
       "reply": "Reply",
@@ -483,9 +483,9 @@
       "copyFailed": "Copy failed"
     },
     "replyQuote": {
-      "photo": "照片",
-      "video": "视频",
-      "document": "文件",
+      "photo": "[Photo]",
+      "video": "[Video]",
+      "document": "[Document]",
       "audio": "[Audio]",
       "voiceMessage": "[Voice message]",
       "location": "[Location]",
@@ -494,7 +494,7 @@
       "cancelReply": "Cancel reply"
     },
     "templatePicker": {
-      "sendTemplate": "发送模板",
+      "sendTemplate": "Send template",
       "fillPlaceholders": "Fill in the placeholders to render this template. Meta requires every variable to be set.",
       "pickTemplate": "Pick an approved WhatsApp template to send to this contact.",
       "noApprovedTemplates": "No approved templates",
@@ -505,17 +505,17 @@
       "urlSuffixValuePlaceholder": "URL suffix value",
       "finalUrl": "Final URL: {url}",
       "back": "Back",
-      "cancel": "取消",
-      "send": "发送",
+      "cancel": "Cancel",
+      "send": "Send template",
       "headerVarLabel": "Header {var}",
       "bodyVarLabel": "Body {var}",
       "urlButtonVarLabel": "URL button \"{text}\" — value for {var}"
     },
     "sidebar": {
-      "contactInfo": "客户信息",
-      "tags": "标签",
-      "notes": "备注",
-      "deals": "商机",
+      "contactInfo": "Contact info",
+      "tags": "Tags",
+      "notes": "Notes",
+      "deals": "Deals",
       "noTags": "No tags",
       "addTags": "Add tags",
       "availableTags": "Available tags",
@@ -545,7 +545,7 @@
       "selectAllOnPage": "选择本页所有客户",
       "importBtn": "导入",
       "addContactBtn": "添加客户",
-      "searchPlaceholder": "搜索客户或对话…",
+      "searchPlaceholder": "按姓名、电话或邮箱搜索…",
       "filterByTags": "按标签筛选",
       "clearAll": "清除全部",
       "noTagsYet": "No tags yet.",
@@ -556,11 +556,11 @@
         "name": "Name",
         "phone": "Phone",
         "email": "Email",
-        "company": "公司",
-        "tags": "标签",
-        "createdAt": "创建时间"
+        "company": "Company",
+        "tags": "Tags",
+        "createdAt": "Created"
       },
-      "loading": "加载中…",
+      "loading": "正在加载客户…",
       "noContactsMatch": "没有符合筛选条件的客户。",
       "noContactsYet": "暂无客户。",
       "addFirstContact": "添加第一位客户",
@@ -571,8 +571,8 @@
       "pageCount": "Page {page} of {total}",
       "deleteContactTitle": "Delete Contact",
       "deleteContactDesc": "Are you sure you want to delete {name}? This action cannot be undone.",
-      "cancel": "取消",
-      "deleteBtn": "删除",
+      "cancel": "Cancel",
+      "deleteBtn": "Delete",
       "deleteBulkTitle": "Delete Contacts",
       "deleteBulkDesc": "Are you sure you want to delete {count} selected contacts? This action cannot be undone.",
       "toastFailedLoad": "Failed to load contacts",
@@ -585,25 +585,25 @@
       "selectContact": "Select {name}"
     },
     "form": {
-      "addTitle": "Add Contact",
-      "addDesc": "Create a new contact. Name is required.",
-      "editTitle": "Edit Contact",
-      "editDesc": "Update contact details and tags.",
+      "addTitle": "添加客户",
+      "addDesc": "创建一位新客户，姓名为必填项。",
+      "editTitle": "编辑客户",
+      "editDesc": "更新客户资料和标签。",
       "nameLabel": "姓名",
       "namePlaceholder": "客户姓名",
       "phoneLabel": "电话号码",
       "phonePlaceholder": "+8613800000000",
       "phoneHint": "请包含国家/地区代码，例如中国为 +86",
       "emailLabel": "邮箱",
-      "emailPlaceholder": "you@example.com",
+      "emailPlaceholder": "jane@example.com",
       "companyLabel": "公司",
       "companyPlaceholder": "公司名称",
       "tagsLabel": "标签",
       "tagsPlaceholder": "选择标签…",
-      "noTagsFound": "没有找到标签。",
+      "noTagsFound": "No tags found.",
       "createTagAction": "Create tag \"{value}\"",
       "cancel": "取消",
-      "save": "保存",
+      "save": "保存客户",
       "update": "更新",
       "create": "创建",
       "toastSuccessAdd": "Contact created successfully",
@@ -622,12 +622,12 @@
     },
     "detailView": {
       "tabs": {
-        "details": "详情",
-        "activity": "活动记录",
-        "notes": "备注",
-        "custom": "自定义字段",
-        "deals": "商机",
-        "tags": "标签",
+        "details": "Details",
+        "activity": "Activity",
+        "notes": "Notes",
+        "custom": "Custom Fields",
+        "deals": "Deals",
+        "tags": "Tags",
         "noTags": "No tags",
         "noDeals": "No deals",
         "addNotePlaceholder": "Add a note..."
@@ -637,26 +637,26 @@
         "message": "Message",
         "delete": "Delete"
       },
-      "contactInfo": "客户信息",
-      "unnamed": "未命名",
-      "contactDetailsDesc": "客户详细信息",
+      "contactInfo": "Contact Information",
+      "unnamed": "Unknown",
+      "contactDetailsDesc": "Contact details",
       "name": "Name",
       "phone": "Phone",
       "email": "Email",
-      "company": "公司",
-      "createdAt": "创建时间",
-      "customFields": "自定义字段",
-      "noCustomFields": "尚未定义自定义字段。请在设置中创建。",
-      "manageFields": "管理字段",
+      "company": "Company",
+      "createdAt": "Created At",
+      "customFields": "Custom Fields",
+      "noCustomFields": "No custom fields defined. Create them in Settings.",
+      "manageFields": "Manage fields",
       "enterCustomField": "Enter {name}...",
       "activityTab": {
-        "title": "客户",
+        "title": "Activity History",
         "noActivity": "No activity yet."
       },
       "notesTab": {
-        "title": "客户",
+        "title": "Internal Notes",
         "placeholder": "Write a note...",
-        "save": "保存",
+        "save": "Add Note",
         "noNotes": "No notes yet."
       },
       "dealsTab": {
@@ -685,7 +685,7 @@
       "networkError": "network error"
     },
     "importModal": {
-      "title": "客户",
+      "title": "Import Contacts",
       "desc": "Upload a CSV with a required <phoneCode>phone</phoneCode> column. Optional: <nameCode>name</nameCode>, <emailCode>email</emailCode>, <companyCode>company</companyCode>, <tagsCode>tags</tagsCode> (comma-separated; quote multi-tag cells).",
       "uploadDropzone": "Click to choose a CSV file",
       "uploadHint": ".csv up to your browser limit",
@@ -712,12 +712,12 @@
         "phone": "Phone",
         "name": "Name",
         "email": "Email",
-        "company": "公司",
-        "tags": "标签"
+        "company": "Company",
+        "tags": "Tags"
       },
-      "cancel": "取消",
+      "cancel": "Cancel",
       "close": "Close",
-      "importBtn": "导入",
+      "importBtn": "Import {count} contact",
       "importBtn_plural": "Import {count} contacts",
       "toastNoValidRows": "No valid rows found. Ensure CSV has a \"phone\" column header.",
       "toastTagsWarning": "Contacts imported, but some tag assignments failed.",
@@ -738,11 +738,11 @@
       "toastTagsSkippedMore": " (+{count} more)"
     },
     "customFields": {
-      "title": "客户",
+      "title": "Custom fields",
       "desc": "Define extra contact fields (e.g. ZIP code, lead source). They appear on every contact and in the “Update Contact Field” automation action.",
       "addField": "Add",
       "fieldName": "New field name…",
-      "loading": "加载中…",
+      "loading": "Loading…",
       "empty": "No custom fields yet.",
       "renameAria": "Rename {name}",
       "deleteTitle": "Delete field",
@@ -758,26 +758,26 @@
   },
   "Pipelines": {
     "page": {
-      "selectPipeline": "选择销售管道",
-      "noPipelinesYet": "暂无销售管道",
-      "managePipelines": "管理销售管道",
-      "addPipeline": "添加销售管道",
-      "addDeal": "添加商机",
+      "selectPipeline": "Select Pipeline",
+      "noPipelinesYet": "No pipelines yet",
+      "managePipelines": "Manage Pipelines",
+      "addPipeline": "Add Pipeline",
+      "addDeal": "Add Deal",
       "createToStartTracking": "Create a pipeline to start tracking deals",
-      "createPipeline": "创建销售管道",
-      "newPipeline": "新建销售管道",
-      "pipelineName": "管道名称",
-      "pipelineNamePlaceholder": "例如：企业客户销售",
+      "createPipeline": "Create Pipeline",
+      "newPipeline": "New Pipeline",
+      "pipelineName": "Pipeline Name",
+      "pipelineNamePlaceholder": "e.g., Enterprise Sales",
       "defaultStagesDesc": "Default stages (New Lead → Won) will be created automatically.",
-      "cancel": "取消",
-      "creating": "正在创建…",
-      "createPipelineBtn": "创建销售管道",
+      "cancel": "Cancel",
+      "creating": "Creating...",
+      "createPipelineBtn": "Create Pipeline",
       "toastFailedLoadPipelines": "Failed to load pipelines",
       "toastFailedMoveDeal": "Failed to move deal",
       "toastFailedCreatePipeline": "Failed to create pipeline",
       "toastPipelineCreated": "Pipeline created",
       "toastNotLinkedToAccount": "Your profile is not linked to an account.",
-      "defaultPipelineName": "销售管道",
+      "defaultPipelineName": "Sales Pipeline",
       "defaultStages": {
         "newLead": "New Lead",
         "qualified": "Qualified",
@@ -788,7 +788,7 @@
     },
     "board": {
       "dropDealHere": "Drop a deal here",
-      "addDeal": "添加商机"
+      "addDeal": "Add Deal"
     },
     "card": {
       "noContact": "No contact",
@@ -798,7 +798,7 @@
     "form": {
       "editDeal": "Edit Deal",
       "newDeal": "New Deal",
-      "title": "客户",
+      "title": "Title",
       "titlePlaceholder": "Deal title",
       "contact": "Contact",
       "selectContact": "Select a contact",
@@ -810,13 +810,13 @@
       "stage": "Stage",
       "assignedTo": "Assigned To",
       "unassigned": "Unassigned",
-      "notes": "备注",
+      "notes": "Notes",
       "notesPlaceholder": "Add notes...",
-      "status": "状态",
+      "status": "Status",
       "markAsWon": "Mark as Won",
       "markAsLost": "Mark as Lost",
       "reopenDeal": "Reopen deal",
-      "cancel": "取消",
+      "cancel": "Cancel",
       "saving": "Saving...",
       "saveChanges": "Save Changes",
       "createDeal": "Create Deal",
@@ -842,10 +842,10 @@
       "managePipeline": "Manage Pipeline",
       "deletePipeline": "Delete Pipeline",
       "deletePipelineDesc": "This will archive all deals in this pipeline. This cannot be undone.",
-      "cancel": "取消",
+      "cancel": "Cancel",
       "deleting": "Deleting...",
       "deletePipelineBtn": "Delete Pipeline",
-      "pipelineName": "管道名称",
+      "pipelineName": "Pipeline Name",
       "stages": "Stages",
       "newStageNamePlaceholder": "New stage name",
       "add": "Add",
@@ -881,8 +881,8 @@
   },
   "Broadcasts": {
     "page": {
-      "title": "客户",
-      "subtitle": "管理您的客户列表。共 {count} 位客户。",
+      "title": "Broadcasts",
+      "subtitle": "Send bulk messages to your contacts using approved templates.",
       "newBroadcast": "New Broadcast",
       "noBroadcastsYet": "No broadcasts yet",
       "createFirst": "Create your first broadcast to reach your contacts at scale.",
@@ -892,12 +892,12 @@
         "recipients": "Recipients",
         "delivery": "Delivery",
         "read": "Read",
-        "status": "状态",
+        "status": "Status",
         "date": "Date"
       },
       "errorLoad": "Failed to load broadcasts",
       "broadcastInProgress": "Broadcast in progress",
-      "retry": "重试"
+      "retry": "Retry"
     },
     "status": {
       "draft": "Draft",
@@ -909,15 +909,15 @@
       "delivered": "Delivered",
       "read": "Read",
       "replied": "Replied",
-      "unknown": "未知"
+      "unknown": "Unknown"
     },
     "detail": {
       "backToBroadcasts": "Back to Broadcasts",
       "notFound": "Broadcast not found",
       "template": "Template: {name}",
-      "createdAt": "创建时间",
+      "createdAt": "Created {date}",
       "deletePrompt": "Delete this broadcast?",
-      "cancel": "取消",
+      "cancel": "Cancel",
       "confirm": "Confirm",
       "deleting": "Deleting…",
       "delete": "Delete",
@@ -933,7 +933,7 @@
       "table": {
         "contact": "Contact",
         "phone": "Phone",
-        "status": "状态",
+        "status": "Status",
         "sent": "Sent",
         "delivered": "Delivered",
         "read": "Read",
@@ -962,13 +962,13 @@
       "unknownContact": "Unknown"
     },
     "new": {
-      "title": "客户",
-      "subtitle": "管理您的客户列表。共 {count} 位客户。",
+      "title": "New Broadcast",
+      "subtitle": "Create and send a broadcast message to your contacts.",
       "steps": {
         "template": "Template",
         "audience": "Audience",
         "personalize": "Personalize",
-        "send": "发送"
+        "send": "Send"
       },
       "toastGiveName": "Give the broadcast a name before saving a draft.",
       "toastNotSignedIn": "Not signed in.",
@@ -982,20 +982,20 @@
     "wizard": {
       "next": "Next",
       "back": "Back",
-      "cancel": "取消",
+      "cancel": "Cancel",
       "chooseTemplate": {
-        "title": "客户",
-        "subtitle": "管理您的客户列表。共 {count} 位客户。",
+        "title": "Choose a Template",
+        "subtitle": "Select an approved message template for your broadcast.",
         "noTemplates": "No templates available.",
         "createFirst": "Create a template in Settings first.",
         "errorLoad": "Failed to load templates"
       },
       "selectAudience": {
-        "title": "客户",
-        "subtitle": "管理您的客户列表。共 {count} 位客户。",
+        "title": "Select Audience",
+        "subtitle": "Choose who will receive this broadcast.",
         "method": {
           "all": "All Contacts",
-          "tags": "标签",
+          "tags": "Filter by Tags",
           "customField": "Custom Field",
           "csv": "Upload CSV"
         },
@@ -1006,7 +1006,7 @@
         "csvDesc": "Upload a CSV with phone numbers (and optional names).",
         "selectTags": "Select Tags",
         "searchTags": "Search tags...",
-        "noTagsFound": "没有找到标签。",
+        "noTagsFound": "No tags found.",
         "excludeTags": "Exclude Tags (Optional)",
         "searchExcludeTags": "Search tags to exclude...",
         "field": "Field",
@@ -1031,8 +1031,8 @@
         "selectTypeForEstimate": "Select an audience type to see the estimate."
       },
       "personalize": {
-        "title": "客户",
-        "subtitle": "管理您的客户列表。共 {count} 位客户。",
+        "title": "Personalize Variables",
+        "subtitle": "Map your template variables to contact fields or provide static values.",
         "headerImage": "Header Image",
         "headerImageDesc": "This template requires a header image.",
         "imageUrl": "Image URL",
@@ -1056,7 +1056,7 @@
         "mediaUrlInvalid": "Enter a valid http(s) URL.",
         "enterValue": "Enter value...",
         "loadingFields": "Loading…",
-        "noCustomFields": "尚未定义自定义字段。请在设置中创建。",
+        "noCustomFields": "No custom fields",
         "unmappedWarning": "Map every placeholder before continuing — still missing <mono>{keys}</mono>. Otherwise those placeholders will ship to Meta as empty strings.",
         "fieldMap": {
           "name": "Name",
@@ -1067,8 +1067,8 @@
         "sampleCompany": "Acme Corp"
       },
       "scheduleSend": {
-        "title": "客户",
-        "subtitle": "管理您的客户列表。共 {count} 位客户。",
+        "title": "Review & Send",
+        "subtitle": "Give your broadcast a name and confirm sending.",
         "broadcastName": "Broadcast Name",
         "broadcastNamePlaceholder": "e.g., Summer Promo",
         "summary": "Summary",
@@ -1109,10 +1109,10 @@
   },
   "Automations": {
     "list": {
-      "title": "客户",
-      "subtitle": "管理您的客户列表。共 {count} 位客户。",
-      "create": "创建",
-      "retry": "重试",
+      "title": "Automations",
+      "subtitle": "Build workflows that react to WhatsApp® events automatically.",
+      "create": "Create Automation",
+      "retry": "Retry",
       "templatesTitle": "Quick-start templates",
       "emptyTitle": "No automations yet",
       "emptyDesc": "Pick a template above or create one from scratch.",
@@ -1125,11 +1125,11 @@
       "duplicate": "Duplicate",
       "viewLogs": "View Logs",
       "delete": "Delete",
-      "cancel": "取消",
+      "cancel": "Cancel",
       "deleteTitle": "Delete automation",
       "deleteDesc": "This permanently removes {name} and its execution history. This cannot be undone.",
       "activeIndicator": "active",
-      "openMenu": "打开菜单",
+      "openMenu": "Open menu",
       "toasts": {
         "activated": "Automation activated",
         "paused": "Automation paused",
@@ -1142,12 +1142,12 @@
       "loadFailed": "Failed to load automations"
     },
     "edit": {
-      "loading": "加载中…",
+      "loading": "Loading...",
       "loadError": "Failed to load ({status})",
       "back": "Back to Automations"
     },
     "logs": {
-      "title": "客户",
+      "title": "Execution logs",
       "loadError": "Failed to load logs",
       "emptyTitle": "No executions yet",
       "emptyDesc": "Trigger this automation to see runs here.",
@@ -1232,39 +1232,39 @@
       "schedulePlaceholder": "Cron expression or HH:mm",
       "active": "Active",
       "activeAria": "Active",
-      "save": "保存",
+      "save": "Save",
       "saveDraft": "Save Draft",
       "untitled": "Untitled automation",
       "backToAutomations": "Back to automations",
       "toasts": {
         "saved": "Automation saved",
         "created": "Automation created",
-        "saveFailed": "保存失败",
+        "saveFailed": "Save failed",
         "issueAt": "at {path}"
       },
       "tags": {
         "select": "Select a tag…",
         "placeholder": "Tag id",
-        "unknown": "未知"
+        "unknown": "{id} (unknown tag)"
       },
       "fields": {
         "name": "Name",
         "email": "Email",
-        "company": "公司",
-        "customFields": "自定义字段",
-        "unknown": "未知"
+        "company": "Company",
+        "customFields": "Custom fields",
+        "unknown": "{id} (unknown field)"
       },
       "agents": {
         "select": "Select an agent…",
         "placeholder": "Agent id",
-        "unknown": "未知"
+        "unknown": "{id} (unknown agent)"
       },
       "pipelines": {
         "pipelineLabel": "Pipeline",
         "pipelineIdLabel": "Pipeline id",
         "stageLabel": "Stage",
         "stageIdLabel": "Stage id",
-        "selectPipeline": "选择销售管道",
+        "selectPipeline": "Select a pipeline…",
         "selectStage": "Select a stage…",
         "selectPipelineFirst": "Select a pipeline first…",
         "unknownPipeline": "{id} (unknown pipeline)",
@@ -1275,7 +1275,7 @@
         "templateNameLabel": "Template name",
         "languageLabel": "Language",
         "select": "Select a template…",
-        "unknown": "未知",
+        "unknown": "{name} ({lang}) — not in approved list",
         "unknownLang": "unknown"
       },
       "branches": {
@@ -1354,9 +1354,9 @@
   },
   "Flows": {
     "list": {
-      "title": "客户",
-      "beta": "测试版",
-      "description": "描述",
+      "title": "Flows",
+      "beta": "Beta",
+      "description": "Build branching, button-driven WhatsApp conversations. Useful for menus, FAQs, and triage before a human steps in.",
       "newFlow": "New flow",
       "statusDraft": "Draft",
       "statusActive": "Active",
@@ -1376,7 +1376,7 @@
       "nodeCount": "{count} {count, plural, =1 {node} other {nodes}}",
       "startBlank": "Or start blank",
       "placeholderName": "e.g. Welcome menu",
-      "cancel": "取消",
+      "cancel": "Cancel",
       "createBlank": "Create blank flow",
       "runCount": "{count} {count, plural, =1 {run} other {runs}}",
       "edit": "Edit",
@@ -1393,8 +1393,8 @@
       "loadError": "Couldn't load flow."
     },
     "logs": {
-      "title": "客户",
-      "description": "描述",
+      "title": "Runs",
+      "description": "The 50 most recent times this flow ran. Expand a row to see the engine's per-step log.",
       "emptyState": "No runs yet. Trigger the flow from a personal WhatsApp number to see it appear here.",
       "loadError": "Couldn't load runs.",
       "unknownContact": "Unknown contact",
@@ -1567,7 +1567,7 @@
       "defaultYes": "Yes",
       "defaultListButton": "View options",
       "saveFailedStatus": "Save failed: {status}",
-      "saveFailed": "保存失败",
+      "saveFailed": "Save failed",
       "statusUpdateFailedStatus": "Status update failed: {status}",
       "statusUpdateFailed": "Status update failed",
       "deleteFailedStatus": "Delete failed: {status}",
@@ -1579,8 +1579,8 @@
       "noFile": "{label} (no file uploaded)",
       "media": "Media",
       "image": "Image",
-      "video": "视频",
-      "document": "文件",
+      "video": "Video",
+      "document": "Document",
       "audio": "Audio",
       "hasTag": "has tag {tag}",
       "opContains": "contains",
@@ -1593,7 +1593,7 @@
     },
     "header": {
       "backToFlows": "Back to Flows",
-      "namePlaceholder": "客户姓名",
+      "namePlaceholder": "Flow name",
       "unsavedHint": "Unsaved changes — hit Save to persist",
       "edited": "Edited",
       "runs": "Runs",
@@ -1601,7 +1601,7 @@
       "pause": "Pause",
       "activate": "Activate",
       "fixIssues": "Fix the issues below before activating",
-      "save": "保存",
+      "save": "Save",
       "descriptionPlaceholder": "Add a short description (internal — customers don't see this)",
       "descriptionLabel": "Flow description"
     }
@@ -1625,20 +1625,20 @@
       "fieldsCount": "{count} custom {count, plural, =1 {field} other {fields}}",
       "appearance": "{mode} mode · {theme} accent",
       "yourAccount": "Your account",
-      "loading": "加载中…"
+      "loading": "Loading…"
     },
     "members": {
-      "title": "客户",
-      "description": "描述",
+      "title": "Team members",
+      "description": "People with access to this account. Roles control what each teammate can do.",
       "inviteMember": "Invite member",
       "online": "online",
       "away": "away",
       "offline": "offline",
       "memberCount": "{count} {count, plural, =1 {member} other {members}}",
-      "you": "你",
-      "unnamed": "未命名",
+      "you": "You",
+      "unnamed": "Unnamed",
       "joined": "Joined {date}",
-      "remove": "移除",
+      "remove": "Remove",
       "removedToast": "Removed {name}",
       "updatedToast": "Updated {name} to {role}",
       "pendingInvitations": "Pending invitations",
@@ -1649,7 +1649,7 @@
       "created": "Created {date}",
       "expiresInDays": "expires in {days} {days, plural, =1 {day} other {days}}",
       "expiresInHours": "expires in {hours} {hours, plural, =1 {hour} other {hours}}",
-      "expired": "已过期",
+      "expired": "expired",
       "revoke": "Revoke",
       "revokedToast": "Invitation revoked",
       "loadFailed": "Failed to load members",
@@ -1661,7 +1661,7 @@
       "memberAlt": "Member",
       "removeDialogTitle": "Remove member",
       "removeDialogDesc": "Remove <bold>{name}</bold> from the account? They'll be signed out of this account and given a fresh personal account on their next sign-in. Their login isn't deleted.",
-      "cancel": "取消",
+      "cancel": "Cancel",
       "removing": "Removing...",
       "removeBtn": "Remove member"
     },
@@ -1687,8 +1687,8 @@
       "optional": "(optional)",
       "labelPlaceholder": "e.g. Sara — support team",
       "labelHint": "Helps you remember who you sent the link to in the pending list below.",
-      "cancel": "取消",
-      "creating": "正在创建…",
+      "cancel": "Cancel",
+      "creating": "Creating...",
       "generateLink": "Generate link",
       "labelTooLong": "Label must be {max} characters or fewer",
       "copied": "Invite link copied",
@@ -1697,8 +1697,8 @@
       "createFailed": "Failed to create invitation"
     },
     "tagsAndFields": {
-      "title": "客户",
-      "description": "描述",
+      "title": "Fields & tags",
+      "description": "Two ways to organize contacts: colour-coded tags for quick grouping, and custom fields for structured data.",
       "tagsTitle": "Tags",
       "tagsDesc": "Colour-coded labels for grouping and filtering contacts.",
       "fieldsTitle": "Custom fields",
@@ -1718,7 +1718,7 @@
       "addTag": "Add tag",
       "deleteTag": "Delete tag",
       "deleteConfirm": "Delete the tag \"{name}\"? This removes it from all contacts and cannot be undone.",
-      "cancel": "取消",
+      "cancel": "Cancel",
       "deleting": "Deleting...",
       "colors": {
         "red": "Red",
@@ -1732,8 +1732,8 @@
       }
     },
     "templates": {
-      "title": "客户",
-      "description": "描述",
+      "title": "Message templates",
+      "description": "Create templates and submit them to Meta for approval. Use \"Sync from Meta\" to pull templates approved elsewhere.",
       "syncFromMeta": "Sync from Meta",
       "qualityScoreTitle": "Meta quality score",
       "headerTextLabel": "Header text",
@@ -1760,7 +1760,7 @@
       "dialogNewDesc": "Build a template and submit it to Meta for approval. Once approved, you can use it in broadcasts and the inbox.",
       "authWarning": "AUTHENTICATION templates have a fixed body + OTP button shape that needs a different builder. Create them in Meta WhatsApp Manager for now and use <bold>Sync from Meta</bold> to bring them in.",
       "templateName": "Template Name",
-      "namePlaceholder": "客户姓名",
+      "namePlaceholder": "e.g. order_confirmation",
       "nameFixed": "Name is fixed once a template exists on Meta — create a new template to change it.",
       "nameHint": "Lowercase letters, digits, and underscores only.",
       "category": "Category",
@@ -1806,9 +1806,9 @@
       "btnLabelPlaceholder": "Button label",
       "urlPlaceholder": "https://example.com/path or with {{1}} suffix",
       "urlSamplePlaceholder": "Example value for {{1}} (required when URL has a variable)",
-      "phonePlaceholder": "+8613800000000",
+      "phonePlaceholder": "+15551234567",
       "codePlaceholder": "Example code (e.g. SUMMER20)",
-      "cancel": "取消",
+      "cancel": "Cancel",
       "saving": "Saving…",
       "submitting": "Submitting…",
       "saveResubmit": "Save & Resubmit",
@@ -1858,8 +1858,8 @@
       "ownerHint": "Full control over account and billing"
     },
     "whatsapp": {
-      "title": "客户",
-      "description": "描述",
+      "title": "WhatsApp connection",
+      "description": "Connect your Meta WhatsApp Business API. Credentials, webhook, and setup steps all live here.",
       "tokenCorrupted": "Stored token can't be decrypted",
       "resetting": "Resetting...",
       "resetConfig": "Reset Configuration",
@@ -1906,7 +1906,7 @@
       "phoneNumberIdRequired": "Phone Number ID is required",
       "accessTokenRequired": "Access Token is required for initial setup",
       "reenterAccessToken": "Please re-enter the Access Token to save changes",
-      "saveFailed": "保存失败",
+      "saveFailed": "Failed to save configuration",
       "savedButRegistrationFailed": "Saved, but Meta couldn't register the number: {error}",
       "savedRegistrationSkipped": "Credentials saved and verified. Inbound registration was skipped (no PIN) — see Registration status below.",
       "liveWithName": "Live — {name} can now receive events.",
@@ -1968,11 +1968,11 @@
       "security": "Login & security",
       "appearance": "Appearance",
       "whatsapp": "WhatsApp",
-      "templates": "模板消息",
+      "templates": "Templates",
       "quick-replies": "Quick replies",
       "fields": "Fields & tags",
-      "deals": "商机",
-      "inbox": "收件箱",
+      "deals": "Deals & currency",
+      "inbox": "Inbox",
       "members": "Team members",
       "api": "API keys"
     },
@@ -1981,11 +1981,11 @@
       "workspace": "Workspace"
     },
     "profile": {
-      "title": "客户",
-      "description": "描述",
+      "title": "Your profile",
+      "description": "How you show up across the app. Your avatar and name appear in the header, sidebar, and anywhere your teammates see you.",
       "changePhoto": "Change photo",
       "uploadPhoto": "Upload photo",
-      "remove": "移除",
+      "remove": "Remove",
       "photoHint": "PNG, JPG, WebP, or GIF. Up to 2 MB.",
       "unknownError": "Unknown error",
       "displayName": "Display name",
@@ -1995,7 +1995,7 @@
       "role": "Role",
       "joined": "Joined",
       "userId": "User ID",
-      "loading": "加载中…",
+      "loading": "Loading your profile…",
       "saving": "Saving…",
       "saveChanges": "Save changes",
       "unsupportedImage": "Unsupported image type",
@@ -2005,7 +2005,7 @@
       "nameRequired": "Display name is required",
       "invalidEmail": "Enter a valid email address",
       "uploadFailed": "Upload failed: {message}",
-      "saveFailed": "保存失败",
+      "saveFailed": "Save failed: {message}",
       "profileSaved": "Profile saved",
       "emailChangeFailed": "Email change failed: {message}",
       "profileSavedEmailCheck": "Profile saved — check your email to confirm the address change",
@@ -2027,7 +2027,7 @@
       "signOutAll": "Sign out of all devices",
       "signOutConfirmTitle": "Sign out everywhere?",
       "signOutConfirmDesc": "Every device logged into this account will be signed out and will need to log in again. You will be redirected to the login page.",
-      "cancel": "取消",
+      "cancel": "Cancel",
       "signingOut": "Signing out…",
       "signOutEverywhere": "Sign out everywhere",
       "signOutFailed": "Sign-out failed: {message}",
@@ -2035,8 +2035,8 @@
       "fullNamePlaceholder": "Ada Lovelace"
     },
     "appearance": {
-      "title": "客户",
-      "description": "描述",
+      "title": "Appearance",
+      "description": "Set the mode and accent colour used across the app. Saved to this device — try it, it changes live.",
       "mode": "Mode",
       "colorMode": "Color mode",
       "useMode": "Use {mode} mode",
@@ -2072,12 +2072,12 @@
       }
     },
     "security": {
-      "title": "客户",
-      "description": "描述"
+      "title": "Login & security",
+      "description": "Change your password and sign out of your devices. These keep your account safe."
     },
     "browserNotifications": {
-      "title": "客户",
-      "description": "描述",
+      "title": "Browser notifications",
+      "description": "Get a desktop alert for every new customer message, even while you're on another page. Saved to this device.",
       "toggleLabel": "Notify me about new customer messages",
       "toggleDesc": "Works only while the app is open in a browser tab.",
       "statusGranted": "Allowed by your browser.",
@@ -2093,21 +2093,21 @@
         "fallbackTitle": "New message",
         "image": "📷 Photo",
         "audio": "🎤 Voice message",
-        "video": "视频",
-        "document": "文件",
+        "video": "🎬 Video",
+        "document": "📄 Document",
         "location": "📍 Location",
         "template": "📋 Template"
       }
     },
     "apiKeys": {
-      "title": "客户",
-      "description": "描述",
+      "title": "API keys",
+      "description": "Keys authenticate the public REST API (<apiCode>/api/v1</apiCode>) so you can build your own automations. Send them as <headerCode>Authorization: Bearer &lt;key&gt;</headerCode>.",
       "newApiKey": "New API key",
       "noApiKeys": "No API keys yet.",
       "createOneHint": "Click <bold>New API key</bold> to create one.",
       "askAdminHint": "Ask an admin to create one.",
       "revoked": "Revoked",
-      "expired": "已过期",
+      "expired": "Expired",
       "noScopes": "No scopes",
       "created": "Created {date}",
       "lastUsed": "last used {date}",
@@ -2119,12 +2119,12 @@
       "loadFailed": "Failed to load API keys",
       "createError": "Failed to create key",
       "nameRequired": "Give the key a name",
-      "nameLabel": "姓名",
-      "namePlaceholder": "客户姓名",
+      "nameLabel": "Name",
+      "namePlaceholder": "e.g. Zapier automation",
       "scopesLabel": "Scopes",
       "scopesHint": "A key with no scopes can still call <code>GET /api/v1/me</code> to verify it works.",
-      "cancel": "取消",
-      "creating": "正在创建…",
+      "cancel": "Cancel",
+      "creating": "Creating…",
       "createKey": "Create key",
       "copyTitle": "Copy your API key",
       "copyDesc": "This is the only time the full key is shown. Store it somewhere safe — if you lose it, revoke it and create a new one.",
@@ -2138,46 +2138,46 @@
       "networkError": "Could not reach the server"
     },
     "deals": {
-      "title": "客户",
-      "description": "描述",
+      "title": "Deals & currency",
+      "description": "The currency used for new deals and for pipeline and dashboard totals.",
       "defaultCurrency": "Default currency",
       "defaultCurrencyDesc": "New deals default to this currency, and pipeline and dashboard totals are shown in it. Existing deals keep the currency they were saved with.",
       "currencyLabel": "Currency",
       "adminOnlyHint": "Only account admins can change the default currency.",
-      "save": "保存",
+      "save": "Save",
       "saving": "Saving...",
-      "saveFailed": "保存失败",
-      "saveSuccess": "保存成功"
+      "saveFailed": "Failed to save default currency",
+      "saveSuccess": "Default currency updated"
     },
     "inbox": {
-      "title": "客户",
-      "description": "描述",
+      "title": "Inbox",
+      "description": "How the dashboard measures your team's reply times.",
       "replyTarget": "Reply time target",
       "replyTargetDesc": "The dashboard flags conversations that wait longer than this for a first reply, and compares your median reply time with it.",
       "minutesLabel": "Minutes",
       "hint": "A whole number from 1 to 1440 (24 hours).",
       "invalid": "Enter a whole number from 1 to 1440.",
       "adminOnlyHint": "Only account admins can change the reply time target.",
-      "save": "保存",
+      "save": "Save",
       "saving": "Saving...",
-      "saveFailed": "保存失败",
-      "saveSuccess": "保存成功",
+      "saveFailed": "Couldn't save the reply time target",
+      "saveSuccess": "Reply time target updated",
       "loadFailed": "Couldn't load the reply time target"
     },
     "aiConfig": {
-      "title": "客户",
-      "description": "描述",
+      "title": "Agent setup",
+      "description": "Bring your own OpenAI, Anthropic, or OpenAI-compatible API key. wacrm calls the provider directly with your key — no per-seat AI fees, and your data stays yours. This powers AI-drafted replies in the inbox, the auto-reply bot, and the Playground.",
       "adminOnlyConfig": "Only admins and owners can change the AI configuration.",
       "loadFailed": "Failed to load AI configuration",
       "providerAndKey": "Provider & key",
       "encryptionNotice": "Your key is encrypted at rest (AES-256-GCM) and never shown again after saving.",
-      "provider": "服务商",
-      "model": "模型",
-      "apiKey": "API 密钥",
-      "testKey": "测试密钥",
-      "testSuccess": "密钥有效，服务商已成功响应。",
-      "testRejected": "服务商拒绝了请求。",
-      "testNetworkError": "无法连接服务商。",
+      "provider": "Provider",
+      "model": "Model",
+      "apiKey": "API key",
+      "testKey": "Test key",
+      "testSuccess": "Key works — the provider responded.",
+      "testRejected": "The provider rejected the request.",
+      "testNetworkError": "Could not reach the provider.",
       "embeddingsKey": "Embeddings key",
       "optionalSemanticSearch": "(optional — enables semantic knowledge-base search)",
       "embeddingsHint": "An OpenAI key used only to embed your knowledge base (text-embedding-3-small){sameKeyText}. Leave blank to use keyword search instead. Clear it to turn semantic search off.",
@@ -2186,25 +2186,25 @@
       "behaviourDesc": "Tell the assistant about your business — products, tone, what it may and may not promise. This context feeds both drafts and auto-replies.",
       "businessContext": "Business context & instructions",
       "promptPlaceholder": "e.g. We are Acme, a coffee-equipment store. Be warm and concise. Never quote prices or delivery dates — hand off to a human for those.",
-      "enableAssistant": "启用 AI 助手",
+      "enableAssistant": "Enable AI assistant",
       "enableAssistantDesc": "Master switch. Turns on the “Draft with AI” button in the inbox.",
-      "autoReply": "自动回复客户消息",
+      "autoReply": "Auto-reply to inbound messages",
       "autoReplyDesc": "The bot answers new inbound messages automatically (only when no flow handles them and no agent is assigned). Hands off to a human when it can’t help.",
       "maxAutoReplies": "Max auto-replies per conversation",
       "maxAutoRepliesDesc": "After this many bot replies in one thread, the bot goes quiet.",
       "handoffTo": "Hand off to",
       "handoffToDesc": "When the bot can’t help — or hits the reply cap — it pauses and routes the chat here, with a short note on what happened.",
       "handoffQueue": "Unassigned queue (any agent can pick it up)",
-      "remove": "移除",
-      "save": "保存",
+      "remove": "Remove",
+      "save": "Save",
       "missingModel": "Enter a model name.",
       "missingApiKey": "Enter your API key.",
-      "saveSuccess": "保存成功",
-      "saveFailed": "保存失败",
+      "saveSuccess": "AI assistant saved.",
+      "saveFailed": "Failed to save.",
       "removeSuccess": "AI configuration removed.",
       "removeFailed": "Failed to remove.",
       "providerOpenAiCompatible": "OpenAI-compatible API",
-      "baseUrl": "API 地址",
+      "baseUrl": "Base URL",
       "baseUrlHint": "Base URL for the OpenAI-compatible API, for example https://api.groq.com/openai/v1. /chat/completions is added automatically unless you include that path yourself.",
       "missingBaseUrl": "Enter the Base URL for the OpenAI-compatible API."
     },
@@ -2214,15 +2214,15 @@
       "titleContentRequired": "Title and content are required.",
       "saveSuccessNew": "Document added.",
       "saveSuccessUpdate": "Document updated.",
-      "saveFailed": "保存失败",
+      "saveFailed": "Failed to save.",
       "removeSuccess": "Document removed.",
       "removeFailed": "Failed to remove.",
       "reindexSuccess": "Reindexed {count} document(s).",
       "reindexFailed": "Reindex failed.",
       "reindexWithFailures": "Reindexed {reindexed} of {total} document(s). {failedCount} failed: {titles}. Use Reindex to retry.",
       "reindexKeywordOnly": "Reindexed {count} document(s), but {keywordOnlyCount} are searchable by keyword only (semantic indexing failed). Use Reindex to retry.",
-      "title": "客户",
-      "description": "描述",
+      "title": "Knowledge base",
+      "description": "Add FAQs, policies, or product details. The assistant retrieves the relevant pieces when drafting and auto-replying, so it can answer instead of handing off.{searchType}",
       "semanticSearchOn": " Semantic search is on (embeddings key set).",
       "keywordSearchOn": " Using keyword search — add an embeddings key above for semantic search.",
       "noDocs": "No documents yet.",
@@ -2230,14 +2230,14 @@
       "editDocTitlePlaceholder": "e.g. Returns & refunds policy",
       "editDocContent": "Content",
       "editDocContentPlaceholder": "Paste the FAQ answer, policy text, or product details…",
-      "cancel": "取消",
+      "cancel": "Cancel",
       "saveDoc": "Save document",
       "addDoc": "Add document",
       "reindex": "Reindex",
       "reindexTooltip": "Re-embed all documents (e.g. after adding an embeddings key)",
       "editDoc": "Edit",
       "deleteDoc": "Delete",
-      "loading": "加载中…"
+      "loading": "Loading…"
     },
     "quickReplies": {
       "nameRequired": "Give the quick reply a name.",
@@ -2246,18 +2246,18 @@
       "created": "Quick reply created.",
       "deleteConfirm": "Delete this quick reply?",
       "deleteError": "Couldn't delete the quick reply.",
-      "title": "客户",
-      "description": "描述",
+      "title": "Quick replies",
+      "description": "Reusable snippets — plain text or a saved interactive message — that agents can insert from the inbox composer.",
       "new": "New quick reply",
       "edit": "Edit quick reply",
       "empty": "No quick replies yet. Create one to reuse it across conversations.",
-      "nameLabel": "姓名",
-      "namePlaceholder": "客户姓名",
+      "nameLabel": "Name",
+      "namePlaceholder": "e.g. Business hours",
       "kindText": "Text",
       "kindInteractive": "Interactive",
       "textPlaceholder": "The message text to insert",
-      "cancel": "取消",
-      "save": "保存"
+      "cancel": "Cancel",
+      "save": "Save"
     }
   },
   "SignupPage": {
@@ -2267,38 +2267,38 @@
     "checkEmailDesc": "We've sent a confirmation link to <strong>{email}</strong>. Please check your inbox and click the link to verify your account.",
     "backToSignIn": "Back to sign in",
     "titleJoin": "Create account & join",
-    "title": "客户",
+    "title": "Create account",
     "descJoin": "Verify your email, then accept the invitation to join your team.",
     "desc": "Get started with CRM Template for WhatsApp",
     "fullNameLabel": "Full name",
     "fullNamePlaceholder": "John Doe",
-    "emailLabel": "邮箱",
+    "emailLabel": "Email",
     "emailPlaceholder": "you@example.com",
-    "passwordLabel": "密码",
-    "passwordPlaceholder": "请输入密码",
+    "passwordLabel": "Password",
+    "passwordPlaceholder": "At least 6 characters",
     "confirmPasswordLabel": "Confirm password",
     "confirmPasswordPlaceholder": "Repeat your password",
-    "creating": "正在创建…",
+    "creating": "Creating account...",
     "submit": "Create account",
     "haveAccount": "Already have an account?",
-    "signIn": "登录"
+    "signIn": "Sign in"
   },
   "ForgotPasswordPage": {
     "checkEmailTitle": "Check your email",
     "checkEmailDesc": "We've sent a password reset link to <strong>{email}</strong>. Please check your inbox.",
     "backToSignIn": "Back to sign in",
-    "title": "客户",
+    "title": "Reset password",
     "desc": "Enter your email and we'll send you a reset link",
-    "emailLabel": "邮箱",
+    "emailLabel": "Email",
     "emailPlaceholder": "you@example.com",
     "sending": "Sending...",
     "sendLink": "Send reset link"
   },
   "ResetPasswordPage": {
-    "title": "客户",
+    "title": "Choose a new password",
     "desc": "Enter a new password for your account.",
-    "passwordLabel": "密码",
-    "passwordPlaceholder": "请输入密码",
+    "passwordLabel": "New password",
+    "passwordPlaceholder": "At least 6 characters",
     "confirmPasswordLabel": "Confirm new password",
     "confirmPasswordPlaceholder": "Repeat your new password",
     "submit": "Update password",
@@ -2335,7 +2335,7 @@
     "verifying": "Verifying invitation…",
     "tryAgain": "Try again",
     "createNewAccount": "Create a new account instead",
-    "signIn": "登录",
+    "signIn": "Sign in",
     "invitedTo": "You're invited to <account>{name}</account>",
     "joinAs": "You'll join as <badge>{role}</badge>. Link valid until {date}.",
     "accepting": "Accepting…",
@@ -2354,25 +2354,25 @@
     "assignedBody": "{actor} assigned you a conversation with {contact}",
     "unknownActor": "Someone",
     "unknownContact": "a contact",
-    "title": "客户",
-    "description": "描述",
+    "title": "Notifications",
+    "description": "Conversations other teammates assign to you show up here.",
     "markAllRead": "Mark all as read",
     "markReadFailed": "Failed to mark notification as read",
     "markAllFailed": "Failed to mark all as read",
-    "retry": "重试",
+    "retry": "Retry",
     "emptyTitle": "No notifications yet",
     "emptyDesc": "You'll see an alert here when someone assigns you a conversation.",
     "unread": "Unread"
   },
   "Agents": {
-    "title": "客户",
-    "description": "描述",
+    "title": "AI Agents",
+    "description": "Your bring-your-own-key AI agent — set it up, then test it in the playground before it replies to customers in the inbox.",
     "tabPlayground": "Playground",
     "tabSetup": "Setup",
     "tabUsage": "Usage",
     "playground": {
-      "title": "客户",
-      "subtitle": "管理您的客户列表。共 {count} 位客户。",
+      "title": "Playground",
+      "subtitle": "— test replies as if you were a customer",
       "reset": "Reset",
       "emptyTitle": "Send a message to see how your agent would reply.",
       "emptyDesc": "It uses your knowledge base and behaves exactly like the auto-reply bot — including handoff.",
@@ -2385,15 +2385,15 @@
       "unreachable": "Couldn't reach the agent."
     },
     "usage": {
-      "title": "客户",
-      "description": "描述",
+      "title": "Token usage",
+      "description": "Tokens spent on your provider key by drafts and the auto-reply bot. Counts only — no message content is stored here.",
       "window": "Last {days} days",
       "loadFailed": "Failed to load usage",
       "empty": "No AI usage in the last {days} days yet.",
       "emptyHint": "This fills in as the assistant drafts and auto-replies.",
       "totalTokens": "Total tokens",
       "llmCalls": "LLM calls",
-      "autoReply": "自动回复客户消息",
+      "autoReply": "Auto-reply",
       "drafts": "Drafts",
       "tokens": "Tokens",
       "tokensPerDay": "Tokens per day",
@@ -2428,7 +2428,7 @@
     "defaultListButton": "Menu"
   },
   "DashboardShell": {
-    "loading": "加载中…"
+    "loading": "Loading..."
   },
   "UiPrimitives": {
     "close": "Close"
@@ -2450,7 +2450,7 @@
     "online": "Online — active now",
     "away": "Away — idle",
     "offline": "Offline — last seen {time}",
-    "unknown": "未知",
+    "unknown": "a while ago",
     "justNow": "just now",
     "minutesAgo": "{count, plural, =1 {# minute ago} other {# minutes ago}}",
     "hoursAgo": "{count, plural, =1 {# hour ago} other {# hours ago}}",
@@ -2461,7 +2461,7 @@
     "lastMessage": " Last customer message: “{message}”"
   },
   "Metadata": {
-    "description": "描述"
+    "description": "Self-hostable CRM template for WhatsApp."
   },
   "Currency": {
     "USD": "US Dollar",
@@ -2493,30 +2493,30 @@
   "StarterAutomations": {
     "welcome_message": {
       "name": "Welcome Message",
-      "description": "描述",
+      "description": "Auto-reply to first-time contacts with a greeting.",
       "text": "Hi! 👋 Thanks for reaching out. We'll get back to you shortly."
     },
     "out_of_office": {
       "name": "Out of Office",
-      "description": "描述",
+      "description": "Auto-reply during off-hours so nobody is left waiting.",
       "text": "Thanks for your message! Our team is offline right now (9am–6pm) and will reply first thing tomorrow."
     },
     "lead_qualifier": {
       "name": "Lead Qualifier",
-      "description": "描述",
+      "description": "Ask qualification questions to filter inbound leads.",
       "keywords": "pricing,quote,buy",
       "text": "Great — happy to help with pricing! Quick question: roughly how many seats are you looking for?"
     },
     "follow_up_reminder": {
       "name": "Follow-up Reminder",
-      "description": "描述",
+      "description": "Send a nudge if a contact has not replied within 24 hours.",
       "text": "Just circling back — did you have any other questions for us? Happy to help!"
     }
   },
   "StarterFlows": {
     "welcome_menu": {
       "name": "Welcome menu",
-      "description": "描述",
+      "description": "Greet customers who type a keyword and route them to the right agent based on whether they're new or existing.",
       "keywords": "support,help,hi",
       "text": "Hi! 👋 Welcome to support. Are you an existing customer or new here?",
       "footer": "Tap a button below to continue.",
@@ -2527,7 +2527,7 @@
     },
     "faq_bot": {
       "name": "FAQ bot",
-      "description": "描述",
+      "description": "Answer common questions automatically. Customer picks a topic from a list; the bot replies with the answer and ends.",
       "keywords": "faq,question,info",
       "text": "What can I help you with?",
       "buttonLabel": "View topics",
@@ -2544,7 +2544,7 @@
     },
     "lead_capture": {
       "name": "Lead capture",
-      "description": "描述",
+      "description": "Greet first-time inbounds, capture name + email + company, then hand off to sales with the answers in the note.",
       "intro": "Welcome! 👋 I'll ask a few quick questions so we can get you to the right person.",
       "askName": "What's your name?",
       "askEmail": "Thanks {name}! What's your work email?",
@@ -2929,7 +2929,7 @@
       "numberLinkedElsewhere": "This WhatsApp phone number is already linked to another account on this instance. Each phone number can only be connected to one wacrm user.",
       "encryptFailed": "Failed to encrypt token. Check that ENCRYPTION_KEY is a valid 64-character hex string in your environment variables.",
       "updateFailed": "Failed to update configuration",
-      "saveFailed": "保存失败",
+      "saveFailed": "Failed to save configuration",
       "deleteFailed": "Failed to delete configuration",
       "noConfigShort": "No WhatsApp configuration saved yet.",
       "tokenUndecryptable": "Stored access token can't be decrypted — likely ENCRYPTION_KEY changed. Re-enter the token to repair.",
