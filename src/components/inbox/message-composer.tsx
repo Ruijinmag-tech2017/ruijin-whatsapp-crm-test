@@ -266,6 +266,7 @@ export function MessageComposer({
   const handleChange = useCallback(
     (e: React.ChangeEvent<HTMLTextAreaElement>) => {
       setText(e.target.value);
+      setTranslationPreview(null);
       adjustHeight();
     },
     [adjustHeight]
