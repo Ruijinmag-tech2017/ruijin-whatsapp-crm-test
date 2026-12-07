@@ -163,7 +163,7 @@ describe('GET /api/ai/config secret handling', () => {
       embeddings_api_key: 'encrypted-embeddings-secret',
     }
 
-    const res = await GET()
+    const res = (await GET()) as unknown as { status: number; body: Record<string, unknown> }
     expect(res.status).toBe(200)
     expect(res.body).toMatchObject({
       configured: true,
