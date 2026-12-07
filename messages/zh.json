@@ -1089,7 +1089,7 @@
         "estimatedReach": "预计触达人数",
         "language": "语言",
         "confirmTitle": "确认群发",
-        "confirmDesc": "您即将使用 <b>{template}</b> 模板向 <b>{count, number}</b> 位客户发送此群发消息。此操作无法撤销。"
+        "confirmDesc": "您即将使用 <b>{template}</b> 模板向 <b>{count, number}</b> {count, plural, =1 {位客户} other {位客户}} 发送此群发消息。此操作无法撤销。"
       }
     },
     "sending": {
