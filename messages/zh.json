@@ -1616,13 +1616,13 @@
       "needsReconnecting": "需要重新连接",
       "viewTeamMembers": "查看团队成员",
       "membersCount": "{count} {count, plural, =1 {位成员} other {位成员}}",
-      "pendingInvites": "{count} 个待处理邀请",
+      "pendingInvites": "{count} 个待处理{count, plural, =1 {邀请} other {邀请}}",
       "manageTemplates": "管理消息模板",
-      "templatesCount": "{count} 个模板",
+      "templatesCount": "{count} 个{count, plural, =1 {模板} other {模板}}",
       "pendingReview": "{count} 个待审核",
       "tagsAndFields": "标签与自定义字段",
-      "tagsCount": "{count} 个标签",
-      "fieldsCount": "{count} 个自定义字段",
+      "tagsCount": "{count} 个{count, plural, =1 {标签} other {标签}}",
+      "fieldsCount": "{count} 个自定义{count, plural, =1 {字段} other {字段}}",
       "appearance": "{mode}模式 · {theme}强调色",
       "yourAccount": "您的账户",
       "loading": "正在加载…"
@@ -2069,11 +2069,7 @@
           "name": "玫瑰",
           "tagline": "大胆而现代 — 适合 D2C、创作者经济及生活方式品牌。"
         }
-      },
-      "light": "浅色",
-      "dark": "深色",
-      "name": "玫瑰",
-      "tagline": "大胆而现代 — 适合 D2C、创作者经济及生活方式品牌。"
+      }
     },
     "security": {
       "title": "登录与安全",
