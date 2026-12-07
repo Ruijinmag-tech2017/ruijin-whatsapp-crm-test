@@ -8,6 +8,12 @@ describe('normalizeOpenAiCompatibleBaseUrl', () => {
     )
   })
 
+  it('normalizes the official DeepSeek base URL to the chat completions endpoint', () => {
+    expect(normalizeOpenAiCompatibleBaseUrl('https://api.deepseek.com')).toBe(
+      'https://api.deepseek.com/chat/completions',
+    )
+  })
+
   it('does not duplicate an existing endpoint path', () => {
     expect(
       normalizeOpenAiCompatibleBaseUrl('https://8.8.8.8/v1/chat/completions'),
