@@ -2493,64 +2493,64 @@
   },
   "StarterAutomations": {
     "welcome_message": {
-      "name": "Welcome Message",
-      "description": "Auto-reply to first-time contacts with a greeting.",
-      "text": "Hi! 👋 Thanks for reaching out. We'll get back to you shortly."
+      "name": "欢迎消息",
+      "description": "客户首次联系时自动发送欢迎语。",
+      "text": "您好！👋 感谢您的联系。我们的团队会尽快回复您。"
     },
     "out_of_office": {
-      "name": "Out of Office",
-      "description": "Auto-reply during off-hours so nobody is left waiting.",
-      "text": "Thanks for your message! Our team is offline right now (9am–6pm) and will reply first thing tomorrow."
+      "name": "非工作时间自动回复",
+      "description": "在非工作时间自动回复，避免客户长时间等待。",
+      "text": "感谢您的留言！我们的团队目前不在线（工作时间为上午 9 点至下午 6 点），将在下一个工作日尽快回复您。"
     },
     "lead_qualifier": {
-      "name": "Lead Qualifier",
-      "description": "Ask qualification questions to filter inbound leads.",
-      "keywords": "pricing,quote,buy",
-      "text": "Great — happy to help with pricing! Quick question: roughly how many seats are you looking for?"
+      "name": "线索资格筛选",
+      "description": "通过提问筛选和判断新收到的销售线索。",
+      "keywords": "价格,报价,购买",
+      "text": "很高兴为您提供价格信息！想先了解一下，您大约需要多少个席位？"
     },
     "follow_up_reminder": {
-      "name": "Follow-up Reminder",
-      "description": "Send a nudge if a contact has not replied within 24 hours.",
-      "text": "Just circling back — did you have any other questions for us? Happy to help!"
+      "name": "跟进提醒",
+      "description": "如果客户在 24 小时内没有回复，则自动发送提醒消息。",
+      "text": "您好，跟进确认一下——您还有其他问题需要了解吗？我们很乐意为您提供帮助！"
     }
   },
   "StarterFlows": {
     "welcome_menu": {
-      "name": "Welcome menu",
-      "description": "Greet customers who type a keyword and route them to the right agent based on whether they're new or existing.",
-      "keywords": "support,help,hi",
-      "text": "Hi! 👋 Welcome to support. Are you an existing customer or new here?",
-      "footer": "Tap a button below to continue.",
-      "existingButton": "Existing customer",
-      "newButton": "New customer",
-      "existingNote": "Existing customer needs assistance — please check account history before replying.",
-      "newNote": "New customer — share pricing + onboarding link."
+      "name": "欢迎菜单",
+      "description": "当客户输入关键词时向其发送欢迎语，并根据客户是新客户还是现有客户，将对话分配给相应客服。",
+      "keywords": "售后,帮助,你好",
+      "text": "您好！👋 欢迎联系客户支持。请问您是现有客户还是新客户？",
+      "footer": "点击下方按钮继续。",
+      "existingButton": "现有客户",
+      "newButton": "新客户",
+      "existingNote": "现有客户需要协助，请在回复前查看其账户历史记录。",
+      "newNote": "新客户，请向其提供价格信息和注册引导链接。"
     },
     "faq_bot": {
-      "name": "FAQ bot",
-      "description": "Answer common questions automatically. Customer picks a topic from a list; the bot replies with the answer and ends.",
-      "keywords": "faq,question,info",
-      "text": "What can I help you with?",
-      "buttonLabel": "View topics",
-      "commonSection": "Common questions",
-      "hoursRow": "Opening hours",
-      "pricingRow": "Pricing",
-      "refundsRow": "Refund policy",
-      "otherSection": "Other",
-      "humanRow": "Talk to a human",
-      "hoursAnswer": "We're open Mon–Fri, 9am–6pm local time. Weekend support is limited to urgent issues.",
-      "pricingAnswer": "Our pricing starts at $9/mo. Visit https://example.com/pricing for the full breakdown.",
-      "refundsAnswer": "Refunds are honored within 30 days of purchase. Reply with your order number and we'll process it.",
-      "humanNote": "Customer asked to talk to a human from the FAQ bot."
+      "name": "常见问题机器人",
+      "description": "自动回答常见问题。客户从列表中选择主题，机器人发送对应答案后结束对话。",
+      "keywords": "常见问题,问题,信息",
+      "text": "请问有什么可以帮您？",
+      "buttonLabel": "查看主题",
+      "commonSection": "常见问题",
+      "hoursRow": "营业时间",
+      "pricingRow": "价格",
+      "refundsRow": "退款政策",
+      "otherSection": "其他",
+      "humanRow": "联系人工客服",
+      "hoursAnswer": "我们的营业时间为当地时间周一至周五上午 9 点至下午 6 点。周末仅处理紧急问题。",
+      "pricingAnswer": "我们的价格为每月 9 美元起。完整价格说明请访问 https://example.com/pricing。",
+      "refundsAnswer": "购买后 30 天内可申请退款。请回复您的订单号，我们将为您处理。",
+      "humanNote": "客户通过常见问题机器人请求转接人工客服。"
     },
     "lead_capture": {
-      "name": "Lead capture",
-      "description": "Greet first-time inbounds, capture name + email + company, then hand off to sales with the answers in the note.",
-      "intro": "Welcome! 👋 I'll ask a few quick questions so we can get you to the right person.",
-      "askName": "What's your name?",
-      "askEmail": "Thanks {name}! What's your work email?",
-      "askCompany": "Almost done — what's your company name?",
-      "handoffNote": "New lead — name={name}, email={email}, company={company}."
+      "name": "线索信息收集",
+      "description": "欢迎首次发送消息的客户，收集姓名、邮箱和公司名称，然后将信息备注并转交给销售团队。",
+      "intro": "您好！👋 我会向您询问几个简单的问题，以便为您联系合适的工作人员。",
+      "askName": "请问您怎么称呼？",
+      "askEmail": "谢谢您，{name}！请问您的工作邮箱是什么？",
+      "askCompany": "马上就好，请问您的公司名称是什么？",
+      "handoffNote": "新客户线索 — 姓名={name}，邮箱={email}，公司={company}。"
     }
   },
   "LibErrors": {
