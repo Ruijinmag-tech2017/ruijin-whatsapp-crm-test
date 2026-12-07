@@ -437,7 +437,13 @@
         "document": "document",
         "audio": "audio"
       },
-      "uploadFailed": "Upload failed."
+      "uploadFailed": "Upload failed.",
+      "translationPreview": "Translation preview — original draft is unchanged",
+      "useTranslation": "Use translation",
+      "translateToEnglish": "Translate draft to English",
+      "translateToKorean": "Translate draft to Korean",
+      "translateToChinese": "Translate draft to Chinese",
+      "translationFailed": "Translation failed. Please try again."
     },
     "bubble": {
       "photo": "Photo",
