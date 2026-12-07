@@ -457,7 +457,12 @@
       "downloadFailed": "Não foi possível baixar o anexo",
       "viewImage": "Ver imagem",
       "expandVideo": "Expandir vídeo",
-      "imageAlt": "Imagem compartilhada"
+      "imageAlt": "Imagem compartilhada",
+      "translateToChinese": "Traduzir para chinês",
+      "translating": "Traduzindo…",
+      "chineseTranslation": "Tradução em chinês",
+      "hideTranslation": "Ocultar tradução",
+      "translationFailed": "Falha na tradução. Tente novamente."
     },
     "mediaViewer": {
       "counter": "{index} de {total}",
