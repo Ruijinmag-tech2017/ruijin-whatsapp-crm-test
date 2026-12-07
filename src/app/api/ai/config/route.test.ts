@@ -2,6 +2,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest'
 
 const h = vi.hoisted(() => ({
   stored: null as Record<string, unknown> | null,
+  readConfig: null as Record<string, unknown> | null,
   validateCalls: [] as { provider: string; apiKey: string; baseUrl: string | null }[],
   updates: [] as Record<string, unknown>[],
 }))
@@ -16,9 +17,18 @@ vi.mock('next/server', () => ({
 }))
 
 vi.mock('@/lib/auth/account', () => ({
-  getCurrentAccount: async () => {
-    throw new Error('not used')
-  },
+  getCurrentAccount: async () => ({
+    accountId: 'acc-1',
+    supabase: {
+      from: () => ({
+        select: () => ({
+          eq: () => ({
+            maybeSingle: async () => ({ data: h.readConfig, error: null }),
+          }),
+        }),
+      }),
+    },
+  }),
   requireRole: async () => ({
     accountId: 'acc-1',
     userId: 'user-1',
@@ -60,7 +70,7 @@ vi.mock('@/lib/ai/embeddings', () => ({
   embedTexts: async () => [],
 }))
 
-import { POST } from './route'
+import { GET, POST } from './route'
 import { __resetRateLimitForTests } from '@/lib/rate-limit'
 
 function post(body: Record<string, unknown>) {
@@ -76,6 +86,7 @@ beforeEach(() => {
   __resetRateLimitForTests()
   h.validateCalls = []
   h.updates = []
+  h.readConfig = null
   h.stored = {
     id: 'cfg-1',
     provider: 'openai_compatible',
@@ -133,5 +144,45 @@ describe('POST /api/ai/config stored key reuse', () => {
       { provider: 'openai_compatible', apiKey: 'new-key', baseUrl: 'https://1.1.1.1/v1' },
     ])
     expect(h.updates[0]).toMatchObject({ base_url: 'https://1.1.1.1/v1', api_key: 'enc:new-key' })
+  })
+})
+
+
+describe('GET /api/ai/config secret handling', () => {
+  it('returns configuration flags but never exposes stored provider keys', async () => {
+    h.readConfig = {
+      provider: 'openai_compatible',
+      model: 'deepseek-flash',
+      base_url: 'https://api.deepseek.com',
+      system_prompt: 'Reply in the customer language.',
+      is_active: true,
+      auto_reply_enabled: false,
+      auto_reply_max_per_conversation: 3,
+      handoff_agent_id: null,
+      api_key: 'encrypted-provider-secret',
+      embeddings_api_key: 'encrypted-embeddings-secret',
+    }
+
+    const res = await GET()
+    expect(res.status).toBe(200)
+    expect(res.body).toMatchObject({
+      configured: true,
+      has_key: true,
+      has_embeddings_key: true,
+      provider: 'openai_compatible',
+      model: 'deepseek-flash',
+      base_url: 'https://api.deepseek.com',
+    })
+    expect(res.body).not.toHaveProperty('api_key')
+    expect(res.body).not.toHaveProperty('embeddings_api_key')
+    expect(JSON.stringify(res.body)).not.toContain('encrypted-provider-secret')
+    expect(JSON.stringify(res.body)).not.toContain('encrypted-embeddings-secret')
+  })
+
+  it('reports an unconfigured account without exposing key fields', async () => {
+    h.readConfig = null
+    const res = await GET()
+    expect(res.status).toBe(200)
+    expect(res.body).toEqual({ configured: false })
   })
 })
