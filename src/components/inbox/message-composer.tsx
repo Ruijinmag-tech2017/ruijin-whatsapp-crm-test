@@ -147,6 +147,8 @@ export function MessageComposer({
   const [text, setText] = useState("");
   const [sending, setSending] = useState(false);
   const [drafting, setDrafting] = useState(false);
+  const [translating, setTranslating] = useState(false);
+  const [translationPreview, setTranslationPreview] = useState<string | null>(null);
   const textareaRef = useRef<HTMLTextAreaElement>(null);
 
   // Enter-to-send only on devices with a mouse/keyboard (fine pointer).
@@ -313,6 +315,30 @@ export function MessageComposer({
     }
   }, [drafting, conversationId, adjustHeight, t]);
 
+  // Translate the current draft without replacing it until the agent confirms.
+  const handleTranslate = useCallback(async (targetLocale: string) => {
+    const sourceText = text.trim();
+    if (!sourceText || translating) return;
+    setTranslating(true);
+    setTranslationPreview(null);
+    try {
+      const res = await fetch("/api/ai/translate", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ text: sourceText, source_locale: "auto", target_locale: targetLocale }),
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok || typeof data.translated_text !== "string") {
+        toast.error(data.error ?? t("translationFailed"));
+        return;
+      }
+      setTranslationPreview(data.translated_text);
+    } catch {
+      toast.error(t("translationFailed"));
+    } finally {
+      setTranslating(false);
+    }
+  }, [text, translating, t]);
   // ---- Interactive message + quick replies --------------------------
 
   const openInteractiveBuilder = useCallback(
