@@ -2205,7 +2205,7 @@
       "removeFailed": "移除失败。",
       "providerOpenAiCompatible": "OpenAI 兼容接口（例如 DeepSeek）",
       "baseUrl": "API 基础地址",
-      "baseUrlHint": "填写 OpenAI 兼容接口的基础地址，例如 https://api.deepseek.com/v1。系统会自动补上 /chat/completions，除非您填写的地址已经包含该路径。",
+      "baseUrlHint": "填写 OpenAI 兼容接口的基础地址。默认使用 DeepSeek：https://api.deepseek.com。系统会自动补上 /chat/completions，除非您填写的地址已经包含该路径。",
       "missingBaseUrl": "请输入 OpenAI 兼容接口的基础地址。",
       "loading": "正在加载…"
     },
