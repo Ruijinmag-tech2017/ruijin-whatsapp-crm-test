@@ -437,7 +437,13 @@
         "document": "문서",
         "audio": "오디오"
       },
-      "uploadFailed": "업로드에 실패했습니다."
+      "uploadFailed": "업로드에 실패했습니다.",
+      "translationPreview": "번역 미리보기 — 원본 초안은 변경되지 않습니다",
+      "useTranslation": "번역 사용",
+      "translateToEnglish": "영어로 번역",
+      "translateToKorean": "한국어로 번역",
+      "translateToChinese": "중국어로 번역",
+      "translationFailed": "번역에 실패했습니다. 다시 시도하세요."
     },
     "bubble": {
       "photo": "사진",
