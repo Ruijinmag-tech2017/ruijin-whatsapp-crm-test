@@ -1,4 +1,5 @@
 export const MAX_TRANSLATION_CHARS = 5000
+const LOCALE_PATTERN = /^[A-Za-z][A-Za-z -]{0,31}$/
 
 export interface TranslationInput {
   text: string
@@ -20,9 +21,10 @@ export function parseTranslationInput(value: unknown): TranslationInput | null {
     text.length > MAX_TRANSLATION_CHARS ||
     !sourceLocale ||
     !targetLocale ||
-    sourceLocale.length > 32 ||
-    targetLocale.length > 32 ||
-    sourceLocale === targetLocale
+    !LOCALE_PATTERN.test(sourceLocale) ||
+    !LOCALE_PATTERN.test(targetLocale) ||
+    targetLocale.toLowerCase() === 'auto' ||
+    sourceLocale.toLowerCase() === targetLocale.toLowerCase()
   ) {
     return null
   }
