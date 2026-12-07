@@ -1824,7 +1824,7 @@
       "toastSubmitNewSuccess": "已提交给 Meta — 通常需要 24 小时审核。状态将自动更新。",
       "toastSaveEditDry": "模板已更新（试运行模式 — 未调用 Meta）",
       "toastSaveNewDry": "模板已保存（试运行模式 — 未调用 Meta）",
-      "toastSyncCount": "已从 Meta 同步 {total} 个模板",
+      "toastSyncCount": "已从 Meta 同步 {total} 个 {total, plural, =1 {模板} other {模板}}",
       "toastSyncDetails": "（新增 {inserted} 个，更新 {updated} 个）",
       "toastSyncFailed": "同步失败：{preview}",
       "toastSyncTruncated": "仅同步了前 2000 个模板 — 您的账户中还有更多模板。请再次同步以继续；如果问题仍然存在，请联系支持团队。",
