@@ -13,8 +13,8 @@
     "signIn": "登录",
     "noAccount": "还没有账户？",
     "createAccount": "创建账户",
-    "linkExpired": "That link has expired. For a password reset, use “Forgot password?” to request a new one; if you were confirming your email, sign up again.",
-    "linkInvalid": "That link couldn’t be used to sign you in. If you were confirming your email, it may already be verified — just sign in below. For a password reset, request a new link and open it in the same browser you requested it from."
+    "linkExpired": "此链接已过期。如果您要重置密码，请点击“忘记密码？”重新申请链接；如果您是在确认邮箱，请重新注册。",
+    "linkInvalid": "此链接无法用于登录。如果您是在确认邮箱，邮箱可能已经验证成功，请直接在下方登录。如果您要重置密码，请重新申请链接，并在申请时使用的同一浏览器中打开。"
   },
   "Sidebar": {
     "title": "WhatsApp 客户关系管理系统",
