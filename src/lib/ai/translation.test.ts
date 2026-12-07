@@ -45,5 +45,6 @@ describe('buildTranslationPrompt', () => {
     expect(prompt).toContain('English to Chinese')
     expect(prompt).toContain('product codes')
     expect(prompt).toContain('Return only the translated text')
+    expect(buildTranslationPrompt('auto', 'Chinese')).toContain('Detect the source language')
   })
 })
