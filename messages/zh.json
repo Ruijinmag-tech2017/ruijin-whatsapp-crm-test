@@ -2462,7 +2462,7 @@
     "lastMessage": " 客户最后一条消息：“{message}”"
   },
   "Metadata": {
-    "description": "Self-hostable CRM template for WhatsApp."
+    "description": "可自行部署的 WhatsApp CRM 模板。"
   },
   "Currency": {
     "USD": "美元",
