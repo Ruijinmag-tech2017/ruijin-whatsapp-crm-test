@@ -151,6 +151,7 @@ function StatusIcon({
     case "delivered":
       return <CheckCheck className="h-3 w-3 text-muted-foreground" />;
     case "read":
+    case "played":
       return <CheckCheck className="h-3 w-3 text-blue-400" />;
     case "failed":
       return (
