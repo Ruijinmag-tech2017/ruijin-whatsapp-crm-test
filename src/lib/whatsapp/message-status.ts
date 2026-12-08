@@ -9,7 +9,7 @@ export const MESSAGE_STATUSES: readonly MessageStatus[] = [
   'failed',
 ]
 
-const SUCCESS_LADDER: readonly MessageStatus[] = ['sending', 'sent', 'delivered', 'read']
+const SUCCESS_LADDER: readonly MessageStatus[] = ['sending', 'sent', 'delivered', 'read', 'played']
 
 const FAILABLE_FROM: readonly MessageStatus[] = ['sending', 'sent']
 
