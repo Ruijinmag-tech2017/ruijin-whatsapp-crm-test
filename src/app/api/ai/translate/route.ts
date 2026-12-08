@@ -61,7 +61,9 @@ export async function POST(request: Request) {
       messages: [{ role: 'user', content: input.text }],
     })
 
-    if (!result.text) {
+    const translatedText = result.text.trim()
+
+    if (!translatedText) {
       return NextResponse.json(
         { error: 'The translation provider returned an empty result.', code: 'empty_translation' },
         { status: 502 },
@@ -69,7 +71,7 @@ export async function POST(request: Request) {
     }
 
     return NextResponse.json({
-      translated_text: result.text,
+      translated_text: translatedText,
       source_locale: input.sourceLocale,
       target_locale: input.targetLocale,
     })
