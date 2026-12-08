@@ -14,7 +14,7 @@ import { getT } from '@/lib/i18n/translate'
 
 const ti = getT('Validation.interactive')
 
-const META_API_VERSION = 'v21.0'
+const META_API_VERSION = 'v26.0'
 const META_API_BASE = `https://graph.facebook.com/${META_API_VERSION}`
 
 export interface MetaSendResult {
