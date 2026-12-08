@@ -6,16 +6,18 @@ import {
 } from './message-status'
 
 describe('canAdvanceMessageStatus', () => {
-  it('moves forward along sending → sent → delivered → read', () => {
+  it('moves forward along sending → sent → delivered → read → played', () => {
     expect(canAdvanceMessageStatus('sending', 'sent')).toBe(true)
     expect(canAdvanceMessageStatus('sent', 'delivered')).toBe(true)
     expect(canAdvanceMessageStatus('sent', 'read')).toBe(true)
     expect(canAdvanceMessageStatus('delivered', 'read')).toBe(true)
+    expect(canAdvanceMessageStatus('read', 'played')).toBe(true)
   })
 
   it('never regresses or repeats a rung', () => {
     expect(canAdvanceMessageStatus('read', 'delivered')).toBe(false)
     expect(canAdvanceMessageStatus('read', 'sent')).toBe(false)
+    expect(canAdvanceMessageStatus('played', 'read')).toBe(false)
     expect(canAdvanceMessageStatus('delivered', 'delivered')).toBe(false)
   })
 
@@ -40,6 +42,7 @@ describe('canAdvanceMessageStatus', () => {
 describe('statusesAdvanceableTo', () => {
   it('lists the current statuses an update may overwrite', () => {
     expect(statusesAdvanceableTo('read')).toEqual(['sending', 'sent', 'delivered'])
+    expect(statusesAdvanceableTo('played')).toEqual(['sending', 'sent', 'delivered', 'read'])
     expect(statusesAdvanceableTo('delivered')).toEqual(['sending', 'sent'])
     expect(statusesAdvanceableTo('failed')).toEqual(['sending', 'sent'])
     expect(statusesAdvanceableTo('sending')).toEqual([])
@@ -50,6 +53,7 @@ describe('statusesAdvanceableTo', () => {
 describe('furthestReachableStatus', () => {
   it('folds out-of-order statuses to the furthest valid one', () => {
     expect(furthestReachableStatus('sent', ['read', 'delivered'])).toBe('read')
+    expect(furthestReachableStatus('read', ['played'])).toBe('played')
   })
 
   it('applies a failure that arrived before the row existed', () => {
