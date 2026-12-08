@@ -21,6 +21,11 @@ describe('getPhoneNumberHealth', () => {
       quality_rating: 'GREEN',
       whatsapp_business_manager_messaging_limit: 'TIER_2K',
     })
+    expect(
+      fetchMock.mock.calls.every(([url]) =>
+        url.startsWith('https://graph.facebook.com/v26.0/'),
+      ),
+    ).toBe(true)
     const qualityUrl = fetchMock.mock.calls.map(([u]) => u).find((u) => u.includes('quality_rating'))
     expect(qualityUrl).not.toContain('whatsapp_business_manager_messaging_limit')
   })
