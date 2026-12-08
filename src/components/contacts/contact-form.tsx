@@ -235,7 +235,7 @@ export function ContactForm({
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="bg-popover border-border text-popover-foreground sm:max-w-md">
+      <DialogContent className="w-[calc(100%-1rem)] max-h-[min(90dvh,720px)] overflow-y-auto bg-popover border-border text-popover-foreground sm:w-full sm:max-w-md">
         <DialogHeader>
           <DialogTitle className="text-popover-foreground">
             {isEdit ? t('editTitle') : t('addTitle')}
