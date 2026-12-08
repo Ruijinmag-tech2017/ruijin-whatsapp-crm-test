@@ -5,6 +5,7 @@ export const MESSAGE_STATUSES: readonly MessageStatus[] = [
   'sent',
   'delivered',
   'read',
+  'played',
   'failed',
 ]
 
