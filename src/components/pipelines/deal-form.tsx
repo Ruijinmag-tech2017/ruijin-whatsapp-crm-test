@@ -470,7 +470,7 @@ export function DealForm({
             )}
           </div>
 
-          <div className="border-t border-border/50 bg-popover/80 p-4">
+          <div className="border-t border-border/50 bg-popover/80 p-4 pb-[calc(1rem+env(safe-area-inset-bottom))]">
             <div className="flex gap-2">
               <Button
                 variant="outline"
