@@ -489,7 +489,7 @@ export function MessageBubble({
               type="button"
               onClick={() => void translateCustomerMessage()}
               disabled={translationBusy}
-              className="text-[10px] text-muted-foreground underline-offset-2 hover:text-primary hover:underline disabled:opacity-60"
+              className="inline-flex min-h-9 items-center rounded-md px-2 text-xs text-muted-foreground underline-offset-2 hover:text-primary hover:underline disabled:opacity-60"
             >
               {translationBusy ? t("translating") : t("translateToChinese")}
             </button>
