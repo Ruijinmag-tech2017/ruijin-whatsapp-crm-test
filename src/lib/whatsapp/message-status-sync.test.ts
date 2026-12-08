@@ -92,6 +92,17 @@ describe('applyMessageStatus', () => {
     expect(tables.messages[0].status).toBe('delivered')
   })
 
+  it('advances a read voice message when Meta reports it was played', async () => {
+    const tables = { messages: [message({ status: 'read' })] }
+    const advanced = await applyMessageStatus(
+      fakeDb(tables),
+      'acc-1',
+      status({ status: 'played' }),
+    )
+    expect(advanced).toHaveLength(1)
+    expect(tables.messages[0].status).toBe('played')
+  })
+
   it('ignores a delivered that arrives after read', async () => {
     const tables = { messages: [message({ status: 'read' })] }
     const advanced = await applyMessageStatus(fakeDb(tables), 'acc-1', status())
