@@ -21,6 +21,7 @@ const h = vi.hoisted(() => ({
     rpcCalls: [] as { name: string; args: Record<string, unknown> }[],
     afterCallbacks: [] as (() => Promise<void> | void)[],
     queuedPayload: null as { entry?: unknown[] } | null,
+    enqueueResult: { id: string; status: string } | null,
     automationStarted: 0,
     automationCompleted: 0,
     /** whatsapp_config.mirror_inbound_media for the matched row (#466). */
@@ -256,7 +257,7 @@ vi.mock('@/lib/contacts/dedupe', () => ({
 vi.mock('@/lib/whatsapp/webhook-event-queue', () => ({
   enqueueWebhookEvent: vi.fn(async (_db: unknown, _raw: string, payload: { entry?: unknown[] }) => {
     h.state.queuedPayload = payload
-    return { id: 'event-1', status: 'pending' }
+    return h.state.enqueueResult
   }),
   claimWebhookEvents: vi.fn(async () => h.state.queuedPayload
     ? [{ id: 'event-1', payload: h.state.queuedPayload, attempts: 1 }]
@@ -384,6 +385,7 @@ beforeEach(() => {
   h.state.rpcCalls = []
   h.state.afterCallbacks = []
   h.state.queuedPayload = null
+  h.state.enqueueResult = { id: 'event-1', status: 'pending' }
   h.state.automationStarted = 0
   h.state.automationCompleted = 0
   h.state.mirrorInboundMedia = true
@@ -422,6 +424,17 @@ beforeEach(() => {
         resolve()
       }, 0)
     })
+  })
+})
+
+describe('inbound webhook: durable enqueue acknowledgement', () => {
+  it('returns 503 and does not schedule processing when persistence fails', async () => {
+    h.state.enqueueResult = null
+
+    const res = await POST(inboundRequest())
+
+    expect(res.init?.status).toBe(503)
+    expect(h.state.afterCallbacks).toHaveLength(0)
   })
 })
 
