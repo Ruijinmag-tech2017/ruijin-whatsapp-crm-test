@@ -163,6 +163,21 @@ BEGIN
     RAISE EXCEPTION 'anon can execute dashboard_overview — migration 059 grants are wrong';
   END IF;
 
+  -- Durable Meta webhook inbox and worker RPCs (migration 062).
+  IF to_regclass('public.whatsapp_webhook_events') IS NULL THEN
+    RAISE EXCEPTION 'whatsapp_webhook_events is missing — migration 062 did not apply';
+  END IF;
+  IF to_regprocedure('public.claim_whatsapp_webhook_events(integer,uuid,integer)') IS NULL
+     OR to_regprocedure('public.finish_whatsapp_webhook_event(uuid)') IS NULL
+     OR to_regprocedure('public.retry_whatsapp_webhook_event(uuid,text)') IS NULL THEN
+    RAISE EXCEPTION 'durable webhook queue RPCs are missing — migration 062 did not apply';
+  END IF;
+  IF has_function_privilege('anon', 'public.claim_whatsapp_webhook_events(integer,uuid,integer)', 'EXECUTE')
+     OR has_function_privilege('authenticated', 'public.claim_whatsapp_webhook_events(integer,uuid,integer)', 'EXECUTE')
+     OR NOT has_function_privilege('service_role', 'public.claim_whatsapp_webhook_events(integer,uuid,integer)', 'EXECUTE') THEN
+    RAISE EXCEPTION 'webhook queue claim RPC grants are incorrect — migration 062 did not apply';
+  END IF;
+
   RAISE NOTICE 'schema verification passed';
 END
 $$;
