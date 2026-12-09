@@ -19,6 +19,12 @@ import {
   verifyTokenMatches,
 } from '@/lib/whatsapp/webhook-signature'
 import { readCappedBody } from '@/lib/whatsapp/webhook-body'
+import {
+  claimWebhookEvents,
+  completeWebhookEvent,
+  enqueueWebhookEvent,
+  retryWebhookEvent,
+} from '@/lib/whatsapp/webhook-event-queue'
 import { resumeAwaitingReply, runAutomationsForTrigger } from '@/lib/automations/engine'
 import { dispatchInboundToFlows } from '@/lib/flows/engine'
 import { dispatchInboundToAiReply } from '@/lib/ai/auto-reply'
@@ -241,19 +247,14 @@ export async function GET(request: Request) {
 
 // POST - Receive messages
 export async function POST(request: Request) {
-  // Read raw body first so we can HMAC-verify the exact bytes Meta
-  // signed. request.json() would re-encode and break the signature.
+  // Verify the exact raw bytes before parsing or persisting the payload.
   const rawBody = await readCappedBody(request)
   if (rawBody === null) {
     console.warn('[webhook] rejected oversized payload')
     return NextResponse.json({ error: 'Payload too large' }, { status: 413 })
   }
-  const signature = request.headers.get('x-hub-signature-256')
 
-  if (!verifyMetaWebhookSignature(rawBody, signature)) {
-    // 401 (not 200) — we want Meta's delivery dashboard to show failures
-    // loudly if a misconfiguration causes signatures to stop matching,
-    // rather than silently eating events.
+  if (!verifyMetaWebhookSignature(rawBody, request.headers.get('x-hub-signature-256'))) {
     console.warn('[webhook] rejected request with invalid signature')
     return NextResponse.json({ error: 'Invalid signature' }, { status: 401 })
   }
@@ -265,29 +266,52 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: 'Invalid JSON' }, { status: 400 })
   }
 
-  // Process AFTER the response so we ack Meta within their ~20s timeout
-  // (a slow ack triggers Meta retries + duplicate inserts), while still
-  // guaranteeing the work runs to completion.
-  //
-  // This MUST use `after()` rather than a detached `processWebhook(body)`
-  // promise: on serverless platforms (we run on Vercel) the function can
-  // be frozen or terminated the moment the response is sent, so a floating
-  // promise's DB writes are not guaranteed to finish. That dropped a
-  // non-deterministic *subset* of inbound messages — contacts/conversations
-  // were created but the message insert never landed, leaving conversations
-  // that show in the inbox with an empty thread, and no logs to explain it
-  // (see issue #301). `after()` hands the callback to the runtime, which
-  // keeps the function alive until it resolves (within the route's
-  // maxDuration).
-  after(async () => {
-    try {
-      await processWebhook(body)
-    } catch (error) {
-      console.error('Error processing webhook:', error)
-    }
-  })
+  // Do not acknowledge Meta until the event is durably stored. If Supabase
+  // is unavailable, a 503 tells Meta to retry instead of losing the event.
+  const queued = await enqueueWebhookEvent(supabaseAdmin(), rawBody, body)
+  if (!queued) {
+    return NextResponse.json(
+      { error: 'Unable to persist webhook event; please retry' },
+      { status: 503, headers: { 'Retry-After': '5' } },
+    )
+  }
+
+  // Fast path: process immediately after the response. The durable row stays
+  // pending/leased if this invocation is interrupted; the worker endpoint can
+  // reclaim expired leases and retry it.
+  if (queued.status !== 'completed' && queued.status !== 'dead') {
+    after(async () => {
+      await processQueuedWebhookEvent(queued.id)
+    })
+  }
 
   return NextResponse.json({ status: 'received' }, { status: 200 })
+}
+
+/**
+ * Claim and process one durable event. Shared by the immediate after() path
+ * and the scheduled worker endpoint.
+ */
+export async function processQueuedWebhookEvent(eventId: string): Promise<boolean> {
+  const db = supabaseAdmin()
+  try {
+    const [event] = await claimWebhookEvents(db, { eventId, limit: 1 })
+    if (!event) return false
+
+    try {
+      await processWebhook(event.payload as { entry?: WhatsAppWebhookEntry[] })
+      await completeWebhookEvent(db, event.id)
+      return true
+    } catch (error) {
+      const message = error instanceof Error ? error.message : String(error)
+      console.error('[webhook-queue] event processing failed:', event.id, message)
+      await retryWebhookEvent(db, event.id, message)
+      return false
+    }
+  } catch (error) {
+    console.error('[webhook-queue] unable to process event:', eventId, error)
+    return false
+  }
 }
 
 async function resolveAccountForPhoneNumber(
@@ -300,8 +324,7 @@ async function resolveAccountForPhoneNumber(
     .eq('phone_number_id', phoneNumberId)
 
   if (error) {
-    console.error('Error resolving account for status update:', phoneNumberId, error)
-    return null
+    throw new Error(`Error resolving account for status update ${phoneNumberId}: ${error.message}`)
   }
   if (!data || data.length !== 1) {
     console.error(
@@ -317,7 +340,7 @@ function metaTimestampToIso(timestamp: string): string | null {
   return Number.isFinite(seconds) ? new Date(seconds * 1000).toISOString() : null
 }
 
-async function processWebhook(body: { entry?: WhatsAppWebhookEntry[] }) {
+export async function processWebhook(body: { entry?: WhatsAppWebhookEntry[] }) {
   if (!body.entry) return
 
   for (const entry of body.entry) {
@@ -370,12 +393,7 @@ async function processWebhook(body: { entry?: WhatsAppWebhookEntry[] }) {
         .eq('phone_number_id', phoneNumberId)
 
       if (configError) {
-        console.error(
-          'Error fetching whatsapp_config for phone_number_id:',
-          phoneNumberId,
-          configError
-        )
-        continue
+        throw new Error(`Error fetching whatsapp_config for phone_number_id ${phoneNumberId}: ${configError.message}`)
       }
 
       if (!configRows || configRows.length === 0) {
