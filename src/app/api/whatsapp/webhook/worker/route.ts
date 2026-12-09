@@ -34,7 +34,7 @@ export async function POST(request: Request) {
   const db = supabaseAdmin()
   let events
   try {
-    events = await claimWebhookEvents(db, { limit: 10, leaseSeconds: 120 })
+    events = await claimWebhookEvents(db, { limit: 5, leaseSeconds: 120 })
   } catch (error) {
     console.error('[webhook-worker] claim failed:', error)
     return NextResponse.json({ error: 'Unable to claim events' }, { status: 503 })
