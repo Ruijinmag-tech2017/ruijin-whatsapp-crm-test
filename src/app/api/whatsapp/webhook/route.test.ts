@@ -21,7 +21,7 @@ const h = vi.hoisted(() => ({
     rpcCalls: [] as { name: string; args: Record<string, unknown> }[],
     afterCallbacks: [] as (() => Promise<void> | void)[],
     queuedPayload: null as { entry?: unknown[] } | null,
-    enqueueResult: { id: string; status: string } | null,
+    enqueueResult: { id: 'event-1', status: 'pending' } as { id: string; status: string } | null,
     automationStarted: 0,
     automationCompleted: 0,
     /** whatsapp_config.mirror_inbound_media for the matched row (#466). */
