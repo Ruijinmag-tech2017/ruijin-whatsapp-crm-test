@@ -44,7 +44,7 @@ export async function POST(request: Request) {
   let retried = 0
   for (const event of events) {
     try {
-      await processWebhook(event.payload as { entry?: never[] })
+      await processWebhook(event.payload as Parameters<typeof processWebhook>[0])
       await completeWebhookEvent(db, event.id)
       completed++
     } catch (error) {
