@@ -20,6 +20,7 @@ const h = vi.hoisted(() => ({
     upsertCalls: [] as { row: Record<string, unknown>; options: unknown }[],
     rpcCalls: [] as { name: string; args: Record<string, unknown> }[],
     afterCallbacks: [] as (() => Promise<void> | void)[],
+    queuedPayload: null as { entry?: unknown[] } | null,
     automationStarted: 0,
     automationCompleted: 0,
     /** whatsapp_config.mirror_inbound_media for the matched row (#466). */
@@ -252,6 +253,18 @@ vi.mock('@/lib/contacts/dedupe', () => ({
   isUniqueViolation: () => false,
 }))
 
+vi.mock('@/lib/whatsapp/webhook-event-queue', () => ({
+  enqueueWebhookEvent: vi.fn(async (_db: unknown, _raw: string, payload: { entry?: unknown[] }) => {
+    h.state.queuedPayload = payload
+    return { id: 'event-1', status: 'pending' }
+  }),
+  claimWebhookEvents: vi.fn(async () => h.state.queuedPayload
+    ? [{ id: 'event-1', payload: h.state.queuedPayload, attempts: 1 }]
+    : []),
+  completeWebhookEvent: vi.fn(async () => {}),
+  retryWebhookEvent: vi.fn(async () => {}),
+}))
+
 vi.mock('@/lib/whatsapp/webhook-signature', () => ({
   verifyMetaWebhookSignature: () => true,
 }))
@@ -370,6 +383,7 @@ beforeEach(() => {
   h.state.upsertCalls = []
   h.state.rpcCalls = []
   h.state.afterCallbacks = []
+  h.state.queuedPayload = null
   h.state.automationStarted = 0
   h.state.automationCompleted = 0
   h.state.mirrorInboundMedia = true
