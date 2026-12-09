@@ -17,7 +17,7 @@ https://YOUR-CRM-HOST/api/whatsapp/webhook/worker
 Authorization: Bearer YOUR_WEBHOOK_QUEUE_SECRET
 ```
 
-Run it once per minute. The endpoint claims up to 10 ready events per
+Run it once per minute. The endpoint claims up to **5** ready events per
 call. Database row locks prevent concurrent workers from claiming the
 same event, and a two-minute lease allows another worker to recover an
 event if the original invocation is interrupted.
@@ -29,18 +29,45 @@ Completed rows are retained for audit and duplicate-delivery
 suppression; establish a retention policy before enabling large-scale
 traffic.
 
+## Delivery guarantees and current limitations
+
+This queue makes **webhook event acceptance durable**: the route does not
+acknowledge Meta until the event row has been persisted. It also retries
+when `processWebhook` throws before the event is marked complete.
+
+It does **not yet guarantee that every downstream action is resumed**.
+Inbound message rows are deduplicated by the WhatsApp message ID. If a
+processing attempt inserts the message and then is interrupted, a later
+event retry can encounter that existing message and return early. That
+prevents duplicate unread increments and duplicate fan-out, but it can
+also leave later work incomplete. In addition, some Flow, automation,
+AI-reply, and public-webhook dispatchers intentionally catch and log
+their own errors; those failures do not necessarily reach the event
+queue's retry handler.
+
+Therefore, the current implementation is **not an exactly-once
+processing system**, and a successful queue event does not prove that
+every downstream side effect completed. Do not treat this queue alone
+as production-grade recovery for customer-facing automation or outbound
+messages.
+
+Before production use at meaningful volume, add per-message/per-stage
+processing checkpoints or a transactional inbox/outbox design. Each
+stage must have a stable idempotency key and a persisted completion
+state; outbound sends need a recoverable dispatch record so retries
+cannot send the same customer-facing message twice. Add failure-injection
+tests for interruption after message persistence and between each
+downstream stage.
+
 ## Operational notes
 
 - Apply migration `062_whatsapp_webhook_event_queue.sql` before enabling
   the updated webhook route.
-- The queue worker is protected by a bearer secret and must not be
-  exposed without it.
+- The worker endpoint is protected by a bearer secret and must not be
+  exposed without it. Keep the secret server-side; never put it in
+  browser code or commit it to the repository.
 - The worker endpoint is intentionally not tied to a vendor-specific
   cron implementation. Configure the scheduler supported by your
   deployment platform.
-- This queue makes event acceptance durable, but downstream handlers
-  must still be idempotent. Inbound message inserts already use the
-  WhatsApp message ID and conversation conflict key; review every new
-  side effect before adding it to webhook processing.
 - Monitor the count of `pending` and `dead` rows, oldest pending age,
   and `attempts`. Alert if the queue age grows or dead events appear.
