@@ -774,8 +774,7 @@ async function processMessage(
     .select('id')
 
   if (msgError) {
-    console.error('Error inserting message:', msgError)
-    return
+    throw new Error(`Error inserting message: ${msgError.message}`)
   }
 
   // Replayed delivery: the message already exists, so acknowledge it as a
@@ -812,7 +811,7 @@ async function processMessage(
   )
 
   if (convError) {
-    console.error('Error updating conversation:', convError)
+    throw new Error(`Error updating conversation: ${convError.message}`)
   }
 
   // A customer writing again re-opens the thread (issue #409). Kept as a
@@ -1253,8 +1252,7 @@ async function findContactByWaUserId(
     .maybeSingle()
 
   if (error) {
-    console.error('[webhook] BSUID contact lookup failed:', error.message)
-    return null
+    throw new Error(`[webhook] BSUID contact lookup failed: ${error.message}`)
   }
   return data ?? null
 }
@@ -1398,8 +1396,7 @@ async function findOrCreateContact(
         if (racedByPhone) return { contact: racedByPhone, wasCreated: false }
       }
     }
-    console.error('Error creating contact:', createError)
-    return null
+    throw new Error(`Error creating contact: ${createError.message}`)
   }
 
   return { contact: newContact, wasCreated: true }
@@ -1432,8 +1429,7 @@ async function findOrCreateConversation(
     .limit(1)
 
   if (findError) {
-    console.error('Error finding conversation:', findError)
-    return null
+    throw new Error(`Error finding conversation: ${findError.message}`)
   }
 
   if (existingRows && existingRows.length > 0) {
@@ -1469,8 +1465,7 @@ async function findOrCreateConversation(
         return { conversation: raced[0], created: false }
       }
     }
-    console.error('Error creating conversation:', createError)
-    return null
+    throw new Error(`Error creating conversation: ${createError.message}`)
   }
 
   return { conversation: newConv, created: true }
