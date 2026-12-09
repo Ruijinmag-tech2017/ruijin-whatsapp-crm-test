@@ -433,7 +433,7 @@ describe('inbound webhook: durable enqueue acknowledgement', () => {
 
     const res = await POST(inboundRequest())
 
-    expect(res.init?.status).toBe(503)
+    expect(res.status).toBe(503)
     expect(h.state.afterCallbacks).toHaveLength(0)
   })
 })
