@@ -53,7 +53,12 @@ vi.mock('next/server', () => ({
     h.state.afterCallbacks.push(cb)
   },
   NextResponse: {
-    json: (body: unknown, init?: { status?: number }) => ({ body, init }),
+    json: (body: unknown, init?: { status?: number; headers?: HeadersInit }) => ({
+      body,
+      init,
+      status: init?.status ?? 200,
+      headers: new Headers(init?.headers),
+    }),
   },
 }))
 
