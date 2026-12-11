@@ -95,7 +95,7 @@ CREATE TABLE IF NOT EXISTS public.whatsapp_outbound_outbox (
   sent_at timestamptz,
   CONSTRAINT whatsapp_outbound_outbox_work_item_fk
     FOREIGN KEY (inbound_work_item_id, account_id)
-    REFERENCES public.whatsapp_inbound_work_items(id, account_id) ON DELETE SET NULL,
+    REFERENCES public.whatsapp_inbound_work_items(id, account_id) ON DELETE CASCADE,
   CONSTRAINT whatsapp_outbound_outbox_account_idempotency_key
     UNIQUE (account_id, idempotency_key),
   CONSTRAINT whatsapp_outbound_outbox_work_operation_key
