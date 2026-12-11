@@ -178,6 +178,43 @@ BEGIN
     RAISE EXCEPTION 'webhook queue claim RPC grants are incorrect — migration 062 did not apply';
   END IF;
 
+  -- Durable per-message recovery schema (migration 063).
+  IF to_regclass('public.whatsapp_inbound_processing') IS NULL
+     OR to_regclass('public.whatsapp_inbound_work_items') IS NULL
+     OR to_regclass('public.whatsapp_outbound_outbox') IS NULL
+     OR to_regclass('public.public_webhook_deliveries') IS NULL THEN
+    RAISE EXCEPTION 'one or more WhatsApp recovery ledger tables are missing — migration 063 did not apply';
+  END IF;
+  IF to_regprocedure('public.claim_whatsapp_inbound_work_items(integer,integer,text,uuid)') IS NULL
+     OR to_regprocedure('public.finish_whatsapp_inbound_work_item(uuid,text,text,integer,uuid)') IS NULL THEN
+    RAISE EXCEPTION 'WhatsApp inbound work-item RPCs are missing — migration 063 did not apply';
+  END IF;
+  IF to_regclass('public.whatsapp_inbound_processing_account_message_key') IS NULL
+     OR to_regclass('public.whatsapp_inbound_work_items_message_stage_target_key') IS NULL
+     OR to_regclass('public.whatsapp_inbound_work_items_account_idempotency_key') IS NULL
+     OR to_regclass('public.whatsapp_outbound_outbox_account_idempotency_key') IS NULL
+     OR to_regclass('public.public_webhook_deliveries_logical_event_key') IS NULL THEN
+    RAISE EXCEPTION 'one or more WhatsApp recovery idempotency constraints are missing — migration 063 did not apply';
+  END IF;
+  IF has_function_privilege('anon', 'public.claim_whatsapp_inbound_work_items(integer,integer,text,uuid)', 'EXECUTE')
+     OR has_function_privilege('authenticated', 'public.claim_whatsapp_inbound_work_items(integer,integer,text,uuid)', 'EXECUTE')
+     OR NOT has_function_privilege('service_role', 'public.claim_whatsapp_inbound_work_items(integer,integer,text,uuid)', 'EXECUTE')
+     OR has_function_privilege('anon', 'public.finish_whatsapp_inbound_work_item(uuid,text,text,integer,uuid)', 'EXECUTE')
+     OR has_function_privilege('authenticated', 'public.finish_whatsapp_inbound_work_item(uuid,text,text,integer,uuid)', 'EXECUTE')
+     OR NOT has_function_privilege('service_role', 'public.finish_whatsapp_inbound_work_item(uuid,text,text,integer,uuid)', 'EXECUTE') THEN
+    RAISE EXCEPTION 'WhatsApp recovery RPC grants are incorrect — migration 063 did not apply';
+  END IF;
+  IF has_table_privilege('anon', 'public.whatsapp_inbound_processing', 'SELECT')
+     OR has_table_privilege('authenticated', 'public.whatsapp_inbound_processing', 'SELECT')
+     OR has_table_privilege('anon', 'public.whatsapp_inbound_work_items', 'SELECT')
+     OR has_table_privilege('authenticated', 'public.whatsapp_inbound_work_items', 'SELECT')
+     OR has_table_privilege('anon', 'public.whatsapp_outbound_outbox', 'SELECT')
+     OR has_table_privilege('authenticated', 'public.whatsapp_outbound_outbox', 'SELECT')
+     OR has_table_privilege('anon', 'public.public_webhook_deliveries', 'SELECT')
+     OR has_table_privilege('authenticated', 'public.public_webhook_deliveries', 'SELECT') THEN
+    RAISE EXCEPTION 'a client role can read WhatsApp recovery payloads — migration 063 did not apply';
+  END IF;
+
   RAISE NOTICE 'schema verification passed';
 END
 $$;
