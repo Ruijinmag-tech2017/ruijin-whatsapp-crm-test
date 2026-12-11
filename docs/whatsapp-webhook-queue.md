@@ -59,6 +59,79 @@ cannot send the same customer-facing message twice. Add failure-injection
 tests for interruption after message persistence and between each
 downstream stage.
 
+## Downstream failure audit (2026-12-11)
+
+The current event queue is an **event-level retry mechanism**, not a
+workflow recovery engine. A review of the inbound dispatch path found
+these existing contracts:
+
+- **Flows**: `dispatchInboundToFlows` catches dispatch exceptions and
+  converts them into a result (`run_error` for an owned run, otherwise
+  `no_match`). Several node handlers record an error and close the run
+  as failed rather than throwing. The flow runner also deduplicates by
+  `meta_message_id`. Replaying the whole webhook is therefore not a
+  safe way to resume a partially advanced flow.
+- **Automations**: `runAutomationsForTrigger` catches fetch and
+  execution failures and returns normally. Individual step failures
+  are written to `automation_logs`; the dispatcher continues to other
+  automations. A queue retry would start another automation log/run
+  unless the trigger itself gains a durable idempotency key.
+- **AI auto-reply**: `dispatchInboundToAiReply` catches errors and
+  returns normally by design. It claims a reply slot before sending,
+  which avoids exceeding the reply cap but can consume a slot when a
+  later send fails. Retrying the entire inbound event could also invoke
+  the model again and generate a different reply.
+- **Public webhooks**: `dispatchWebhookEvent` uses
+  `Promise.allSettled`, records endpoint failure counts, and never
+  throws. Each delivery currently has a single attempt and a fresh
+  random delivery ID. It is intentionally best-effort and cannot be
+  recovered by retrying the Meta event without risking duplicate
+  deliveries to endpoints that already succeeded.
+
+The inbound message insert is idempotent on the Meta message ID. The
+current duplicate-message early return prevents duplicate unread bumps
+and fan-out, but it also means an event retry cannot simply continue
+from the point after the insert. This is the central gap between
+durable event acceptance and durable downstream completion.
+
+## Required recovery design before production
+
+Do not change the above modules to throw indiscriminately and do not
+remove the duplicate-message early return as a shortcut. Both changes
+can cause repeated customer-facing sends or repeat non-idempotent
+updates.
+
+The next implementation should introduce a durable **inbound processing
+ledger** keyed by the account and Meta message ID, with independently
+claimable stages and persisted outcomes. At minimum, the design must
+cover:
+
+1. Message persistence and conversation/unread update as one atomic
+   database operation, or a recoverable stage whose completion can be
+   proven from persisted state.
+2. Flow dispatch, each automation trigger, and AI auto-reply as
+   separately keyed work items. A completed trigger must not run again
+   when another trigger fails.
+3. Outbound WhatsApp sends through an outbox with a stable idempotency
+   key and explicit states for pending, sending, sent, and uncertain.
+   A network timeout after Meta may have accepted a send must be treated
+   as **uncertain**, not blindly resent.
+4. Public webhook deliveries keyed by inbound event, event type, and
+   endpoint. Persist the exact signed payload and delivery ID so retry
+   targets only failed/uncertain endpoints and successful endpoints are
+   not sent a new delivery.
+5. Lease expiry and recovery rules that distinguish safe-to-retry DB
+   work from external side effects whose outcome is uncertain.
+6. Failure-injection tests at every boundary: after inbound insert,
+   after unread bump, after Flow transition, between automation triggers,
+   after AI reply-slot claim, after Meta accepts an outbound send, and
+   after an external endpoint accepts a webhook.
+
+Until these stages and outbox semantics exist, retain the current
+conservative behavior and the explicit production warning above. The
+queue can durably accept and retry webhook events, but downstream
+exactly-once completion is not guaranteed.
+
 ## Operational notes
 
 - Apply migration `062_whatsapp_webhook_event_queue.sql` before enabling
