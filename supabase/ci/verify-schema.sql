@@ -225,6 +225,16 @@ BEGIN
     RAISE EXCEPTION 'inbound message registration RPC grants are incorrect — migration 066 did not apply';
   END IF;
 
+  -- Idempotent downstream stage materialization (migration 067).
+  IF to_regprocedure('public.enqueue_whatsapp_inbound_work_item(uuid,text,text,text,text,jsonb)') IS NULL THEN
+    RAISE EXCEPTION 'inbound work-item enqueue RPC is missing — migration 067 did not apply';
+  END IF;
+  IF has_function_privilege('anon', 'public.enqueue_whatsapp_inbound_work_item(uuid,text,text,text,text,jsonb)', 'EXECUTE')
+     OR has_function_privilege('authenticated', 'public.enqueue_whatsapp_inbound_work_item(uuid,text,text,text,text,jsonb)', 'EXECUTE')
+     OR NOT has_function_privilege('service_role', 'public.enqueue_whatsapp_inbound_work_item(uuid,text,text,text,text,jsonb)', 'EXECUTE') THEN
+    RAISE EXCEPTION 'inbound work-item enqueue RPC grants are incorrect — migration 067 did not apply';
+  END IF;
+
   RAISE NOTICE 'schema verification passed';
 END
 $$;
