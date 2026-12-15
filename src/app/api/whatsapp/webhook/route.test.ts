@@ -12,6 +12,7 @@ const h = vi.hoisted(() => ({
     // Result the message upsert's .select() resolves to. A genuine insert
     // returns the row; a replayed delivery conflicts and returns [].
     messageUpsertResult: [{ id: 'msg-1' }] as { id: string }[],
+    existingInboundMessage: { id: 'msg-1' } as { id: string } | null,
     firstInboundUnclaimed: true,
     firstInboundClaims: 0,
     /** Row `lookupInternalIdByMetaId` resolves for a `context.id`. */
@@ -190,11 +191,14 @@ vi.mock('@supabase/supabase-js', () => ({
           return {
             // lookupInternalIdByMetaId: select('id').eq().eq().maybeSingle()
             select: () => ({
-              eq: () => ({
-                eq: () => ({
+              eq: (firstColumn: string) => ({
+                eq: (secondColumn: string) => ({
                   maybeSingle: () =>
                     Promise.resolve({
-                      data: h.state.replyContextParent,
+                      data:
+                        firstColumn === 'conversation_id' && secondColumn === 'message_id'
+                          ? h.state.existingInboundMessage
+                          : h.state.replyContextParent,
                       error: null,
                     }),
                 }),
@@ -218,7 +222,10 @@ vi.mock('@supabase/supabase-js', () => ({
     },
     rpc: (name: string, args: Record<string, unknown>) => {
       h.state.rpcCalls.push({ name, args })
-      return Promise.resolve({ data: null, error: null })
+      return Promise.resolve({
+        data: name === 'register_whatsapp_inbound_message' ? 'ledger-1' : null,
+        error: null,
+      })
     },
     // Service-role Storage, used by the inbound-media mirror (#466).
     storage: {
@@ -382,6 +389,7 @@ async function runStatusWebhook(status: Record<string, unknown>) {
 beforeEach(() => {
   vi.clearAllMocks()
   h.state.messageUpsertResult = [{ id: 'msg-1' }]
+  h.state.existingInboundMessage = { id: 'msg-1' }
   h.state.firstInboundUnclaimed = true
   h.state.firstInboundClaims = 0
   h.state.replyContextParent = null
@@ -455,7 +463,8 @@ describe('inbound webhook: idempotent insert (#367)', () => {
       ignoreDuplicates: true,
     })
     // Downstream side effects ran exactly once.
-    expect(h.state.rpcCalls).toHaveLength(1)
+    expect(h.state.rpcCalls.filter(({ name }) => name === 'register_whatsapp_inbound_message')).toHaveLength(1)
+    expect(h.state.rpcCalls.filter(({ name }) => name === 'bump_conversation_on_inbound')).toHaveLength(1)
     expect(h.dispatchInboundToFlows).toHaveBeenCalledTimes(1)
     expect(h.dispatchWebhookEvent).toHaveBeenCalledTimes(1)
   })
@@ -467,8 +476,9 @@ describe('inbound webhook: idempotent insert (#367)', () => {
     await runWebhook()
 
     expect(h.state.upsertCalls).toHaveLength(1)
-    // None of the downstream side effects fire on a replay.
-    expect(h.state.rpcCalls).toHaveLength(0)
+    // The replay repairs the ledger registration but does not repeat business side effects.
+    expect(h.state.rpcCalls.filter(({ name }) => name === 'register_whatsapp_inbound_message')).toHaveLength(1)
+    expect(h.state.rpcCalls.filter(({ name }) => name === 'bump_conversation_on_inbound')).toHaveLength(0)
     expect(h.dispatchInboundToFlows).not.toHaveBeenCalled()
     expect(h.runAutomationsForTrigger).not.toHaveBeenCalled()
     expect(h.dispatchInboundToAiReply).not.toHaveBeenCalled()
@@ -480,8 +490,7 @@ describe('inbound webhook: atomic unread bump (#369)', () => {
   it('increments unread through the DB-side RPC, not a read-modify-write', async () => {
     await runWebhook()
 
-    expect(h.state.rpcCalls).toHaveLength(1)
-    expect(h.state.rpcCalls[0]).toMatchObject({
+    expect(h.state.rpcCalls.find(({ name }) => name === 'bump_conversation_on_inbound')).toMatchObject({
       name: 'bump_conversation_on_inbound',
       args: { p_conversation_id: 'conv-1' },
     })

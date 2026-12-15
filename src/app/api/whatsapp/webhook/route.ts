@@ -25,6 +25,7 @@ import {
   enqueueWebhookEvent,
   retryWebhookEvent,
 } from '@/lib/whatsapp/webhook-event-queue'
+import { registerInboundMessage } from '@/lib/whatsapp/inbound-message-registration'
 import { resumeAwaitingReply, runAutomationsForTrigger } from '@/lib/automations/engine'
 import { dispatchInboundToFlows } from '@/lib/flows/engine'
 import { dispatchInboundToAiReply } from '@/lib/ai/auto-reply'
@@ -777,11 +778,46 @@ async function processMessage(
     throw new Error(`Error inserting message: ${msgError.message}`)
   }
 
-  // Replayed delivery: the message already exists, so acknowledge it as a
-  // no-op. Returning here is what keeps a retry from double-bumping unread,
-  // re-advancing flows, re-firing automations, re-invoking AI handling, and
-  // re-dispatching public webhooks (issue #367).
-  if (!insertedRows || insertedRows.length === 0) {
+  // Resolve the durable CRM message id for both first deliveries and replays.
+  // A replay must still repair a missing recovery-ledger registration (for
+  // example, if the prior invocation stopped after inserting the message).
+  const isDuplicateInbound = !insertedRows || insertedRows.length === 0
+  let persistedMessageId = insertedRows?.[0]?.id as string | undefined
+
+  if (isDuplicateInbound) {
+    const { data: existingMessage, error: existingMessageError } = await supabaseAdmin()
+      .from('messages')
+      .select('id')
+      .eq('conversation_id', conversation.id)
+      .eq('message_id', message.id)
+      .maybeSingle()
+
+    if (existingMessageError || !existingMessage) {
+      throw new Error(
+        `Unable to resolve existing inbound message ${message.id}: ${existingMessageError?.message ?? 'message row not found'}`
+      )
+    }
+    persistedMessageId = existingMessage.id
+  }
+
+  if (!persistedMessageId) {
+    throw new Error(`Inbound message ${message.id} was inserted without returning its id`)
+  }
+
+  // This RPC atomically registers the message and its completed persistence
+  // stage. Calling it on duplicates repairs the crash window between the
+  // message insert and ledger registration without replaying downstream work.
+  await registerInboundMessage(supabaseAdmin(), {
+    accountId,
+    metaMessageId: message.id,
+    contactId: contactRecord.id,
+    conversationId: conversation.id,
+    messageId: persistedMessageId,
+  })
+
+  // A replay is now safe to acknowledge: ledger registration has also been
+  // repaired, while unread bumps and downstream fan-out remain first-insert only.
+  if (isDuplicateInbound) {
     console.info(
       '[webhook] duplicate inbound message ignored (idempotent replay):',
       message.id

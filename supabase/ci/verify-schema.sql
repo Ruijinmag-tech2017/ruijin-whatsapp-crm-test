@@ -215,6 +215,16 @@ BEGIN
     RAISE EXCEPTION 'a client role can read WhatsApp recovery payloads — migration 063 did not apply';
   END IF;
 
+  -- Atomic inbound-message registration (migration 066).
+  IF to_regprocedure('public.register_whatsapp_inbound_message(uuid,text,uuid,uuid,uuid,text,uuid)') IS NULL THEN
+    RAISE EXCEPTION 'inbound message registration RPC is missing — migration 066 did not apply';
+  END IF;
+  IF has_function_privilege('anon', 'public.register_whatsapp_inbound_message(uuid,text,uuid,uuid,uuid,text,uuid)', 'EXECUTE')
+     OR has_function_privilege('authenticated', 'public.register_whatsapp_inbound_message(uuid,text,uuid,uuid,uuid,text,uuid)', 'EXECUTE')
+     OR NOT has_function_privilege('service_role', 'public.register_whatsapp_inbound_message(uuid,text,uuid,uuid,uuid,text,uuid)', 'EXECUTE') THEN
+    RAISE EXCEPTION 'inbound message registration RPC grants are incorrect — migration 066 did not apply';
+  END IF;
+
   RAISE NOTICE 'schema verification passed';
 END
 $$;
